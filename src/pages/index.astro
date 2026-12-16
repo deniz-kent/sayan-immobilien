@@ -193,14 +193,20 @@ const process = [
 
     <Reviews tone="paper" />
 
-    <section class="section section--blue" id="ablauf">
+    <section class="section section--brand" id="ablauf">
       <div class="container">
-        <SectionHeader title="Vom ersten Termin <em>bis zur Übergabe</em>" lead="Während des gesamten Verkaufs haben Sie einen festen Ansprechpartner, der Sie auf dem Laufenden hält." />
-        <div class="process" data-reveal-group>
-          {process.map(([number, title, copy], i) => (
-            <article data-reveal style={`--stagger:${i}`}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>
-          ))}
+        <div class="process-head" data-reveal>
+          <h2>Vom ersten Termin <em>bis zur Übergabe</em></h2>
+          <div>
+            <p>Während des gesamten Verkaufs haben Sie einen festen Ansprechpartner, der Sie auf dem Laufenden hält.</p>
+            <a class="button button--dark" href="/kontakt/#termin">Termin vor Ort vereinbaren</a>
+          </div>
         </div>
+        <ol class="process" data-reveal-group>
+          {process.map(([number, title, copy], i) => (
+            <li data-reveal style={`--stagger:${i}`}><h3><span>{number}</span>{title}</h3><p>{copy}</p></li>
+          ))}
+        </ol>
       </div>
     </section>
 
@@ -359,13 +365,19 @@ const process = [
 
   .empty-note { max-width: 60ch; color: var(--n-text-secondary); }
 
-  /* Ablauf in Blau */
-  .process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); }
-  .process article { padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / .3); }
-  .process span { color: var(--accent); font: 600 2.5rem/1 var(--font-display); }
-  .process h3 { margin: 1.25rem 0 .6rem; color: #fff; }
-  .process p { color: rgb(255 255 255 / .85); }
-  #ablauf :global(.section-lead) { color: rgb(255 255 255 / .85); }
+  /* Ablauf: große Zeilen auf Limette statt vier kleiner Spalten. */
+  .process-head, .process li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+  .process-head { align-items: end; margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+  .process-head h2 { font-size: clamp(2.1rem, 4.2vw, 3.75rem); line-height: 1.06; }
+  .process-head p, .process p { max-width: 46ch; text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+  .process-head p { font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
+  .process-head .button { margin-top: 1.5rem; }
+  .process { margin: 0; padding: 0; list-style: none; }
+  .process li { align-items: baseline; padding: clamp(1.35rem, 2vw, 1.75rem) 0; border-top: 1px solid rgb(36 28 24 / .3); }
+  .process li:last-child { padding-bottom: 0; }
+  .process h3 { display: flex; align-items: baseline; color: var(--accent-ink); font-size: clamp(1.7rem, 2.9vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; }
+  .process h3 span { flex: 0 0 clamp(2.5rem, 5vw, 4.5rem); font-variant-numeric: tabular-nums; }
+  .process p { color: var(--accent-ink); font-size: clamp(1.0625rem, 1.4vw, 1.3rem); line-height: 1.55; }
 
   .discretion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .discretion__media { aspect-ratio: 5 / 4; border-radius: 20px; }
@@ -395,7 +407,6 @@ const process = [
 
   @media (max-width: 1100px) {
     .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 900px) {
     .track-record__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -408,7 +419,10 @@ const process = [
     .home-hero { min-height: 92svh; padding-top: 7rem; }
     .home-hero__actions .button { flex: 1 1 100%; }
     .track-record__item { padding-block: 1.5rem; }
-    .services, .process { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; }
+    .process-head, .process li { grid-template-columns: 1fr; }
+    .process li { gap: .5rem; }
+    .process p { padding-left: 2.5rem; }
     .timeline li { grid-template-columns: 1fr; gap: .5rem; }
     .home-faq__answer p { padding-right: 0; }
   }

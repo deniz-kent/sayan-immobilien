@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.28.2 · 2026.12.16
+
+Startseite: Ablauf „Vom ersten Termin bis zur Übergabe“ neu als große Zeilen auf SAYAN-Grün mit Termin-Button, statt vier kleiner Spalten auf dunklem Grund. Grüner Marker bricht auf dem Desktop nicht mehr mitten im Satzteil um (Safari).
+
 ## 1.28.1 · 2026.12.16
 
 Grüner Marker in den Überschriften, hochzählende Zahlen und gestaffeltes Einblenden sind zurück.

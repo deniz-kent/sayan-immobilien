@@ -84,6 +84,8 @@ h4 { font-size: 1.125rem; font-weight: 600; }
 /* Akzent: Limetten-Marker statt Kursiv. Wird beim Einblenden gezogen. */
 h1 em, h2 em, h3 em, .mark { font-style: normal; background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-size: 100% .32em; background-position: 0 88%; padding-inline: .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 900ms var(--ease-out-expo) 200ms; }
 .js [data-reveal]:not(.is-visible) h1 em, .js [data-reveal]:not(.is-visible) h2 em, .js h2[data-reveal]:not(.is-visible) em { background-size: 0% .32em; }
+/* Marker nie mitten im Satzteil umbrechen (Safari trennt sonst die Zeile). */
+@media (min-width: 1024px) { h1 em, h2 em { white-space: nowrap; } }
 .section--brand h2 em, .section--brand h1 em { background-image: linear-gradient(#fff, #fff); }
 .section--blue h2 em, .section--dark h2 em, .section--dark-alt h2 em { color: #fff; }
 .section--blue { background: var(--blue); color: #fff; }
