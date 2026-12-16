@@ -8,7 +8,7 @@ const defaults = ["Kalk", "Lindenthal"];
 <section class="section section--paper duel" id="veedel-duell" aria-labelledby="duel-title">
   <div class="container">
     <div class="duel__head" data-reveal>
-      <h2 id="duel-title">Veedel gegen Veedel</h2>
+      <h2 id="duel-title">Veedel <em>gegen Veedel</em></h2>
       <p class="section-lead">Wählen Sie zwei Lagen und vergleichen Sie Preise, Entwicklung und Wohnfläche für das gleiche Budget.</p>
     </div>
 
@@ -53,6 +53,7 @@ const defaults = ["Kalk", "Lindenthal"];
   .duel__stats small.is-down, .duel__side[data-side="1"] .duel__stats small.is-down { color: #c2603f; }
   .duel__vs { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; translate: -50% -50%; border-radius: 50%; background: var(--accent); color: var(--ink); font: 800 .95rem var(--font-display); box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
   .duel__verdict { max-width: 56rem; margin: clamp(1.25rem, 3vw, 2rem) auto 0; font: 500 clamp(1.1rem, 1.6vw, 1.35rem)/1.5 var(--font-display); text-align: center; }
+  .duel__verdict strong { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 92% / 100% .3em; }
   @media (max-width: 767px) {
     .duel__arena { grid-template-columns: 1fr; }
     .duel__vs { top: 50%; }

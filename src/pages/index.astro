@@ -20,10 +20,10 @@ const featuredProperties = catalog.properties.slice(0, 3);
 
 // Track-Record: Zahlen laut Kundenangabe (Meeting 02.11.2026).
 const trackRecord = [
-  { value: 1998, plain: true, suffix: "", label: "Immobilienexpertise seit" },
-  { value: 28, plain: false, suffix: "", label: "Jahre Erfahrung" },
-  { value: 500, plain: false, suffix: "+", label: "vermittelte Verkaufsobjekte" },
-  { value: 10000, plain: false, suffix: "+", label: "Suchprofile in unserer Kartei" },
+  { value: 1998, from: 1970, plain: true, suffix: "", label: "Immobilienexpertise seit" },
+  { value: 28, from: 0, plain: false, suffix: "", label: "Jahre Erfahrung" },
+  { value: 500, from: 0, plain: false, suffix: "+", label: "vermittelte Verkaufsobjekte" },
+  { value: 10000, from: 0, plain: false, suffix: "+", label: "Suchprofile in unserer Kartei" },
 ];
 
 const career = [
@@ -99,7 +99,7 @@ const process = [
         {trackRecord.map((item) => (
           <div class="track-record__item">
             <p class="track-record__value">
-              {item.plain ? item.value : item.value.toLocaleString("de-DE")}{item.suffix}
+              <span data-count={item.value} data-count-from={item.from} data-plain={item.plain ? "true" : undefined}>{item.plain ? item.value : item.value.toLocaleString("de-DE")}</span>{item.suffix}
             </p>
             <p class="track-record__label">{item.label}</p>
           </div>
@@ -109,7 +109,7 @@ const process = [
 
     <section class="section section--paper" id="bewertung">
       <div class="container">
-        <SectionHeader title="Was ist Ihre Immobilie wert?" lead="Für eine erste Orientierung genügt die Online-Bewertung. Wenn Sie verkaufen möchten, empfehlen wir einen Termin vor Ort, weil sich Grundriss, Lage und Zustand nur dort richtig beurteilen lassen." />
+        <SectionHeader title="Was ist Ihre Immobilie <em>wert?</em>" lead="Für eine erste Orientierung genügt die Online-Bewertung. Wenn Sie verkaufen möchten, empfehlen wir einen Termin vor Ort, weil sich Grundriss, Lage und Zustand nur dort richtig beurteilen lassen." />
         <ValuationOptions />
       </div>
     </section>
@@ -121,7 +121,7 @@ const process = [
         </div>
         <div class="career__copy">
           <div data-reveal>
-            <h2>28 Jahre Erfahrung mit Immobilien in Köln</h2>
+            <h2>28 Jahre Erfahrung <em>mit Immobilien in Köln</em></h2>
             <p class="career__lead">Candan Sayan hat den Beruf von Grund auf gelernt, SAYAN Immobilien aufgebaut und über 500 Verkäufe begleitet.</p>
           </div>
           <ol class="timeline" data-reveal-group>
@@ -139,7 +139,7 @@ const process = [
 
     <section class="section section--paper" id="leistungen">
       <div class="container">
-        <SectionHeader title="Was wir für Sie tun" linkLabel="Alle Leistungen" linkHref="/leistung/" />
+        <SectionHeader title="Was wir <em>für Sie tun</em>" linkLabel="Alle Leistungen" linkHref="/leistung/" />
         <div class="services" data-reveal-group>
           {services.map((service, i) => (
             <a class="service" href={service.href} data-reveal style={`--stagger:${i}`}>
@@ -155,11 +155,11 @@ const process = [
     </section>
 
 
-    <VideoFeature src="/videos/sayan-grundriss.mp4" poster="/images/video-grundriss-poster.webp" label="Animation: Grundriss wird zur eingerichteten Wohnung" href="/leistung/fotografie-und-expose/" linkLabel="Fotografie und Exposé" title="Aus einem Plan wird ein Zuhause" copy="Mit professionellen Fotos und gut aufbereiteten Grundrissen können sich Interessenten schon vor der Besichtigung vorstellen, wie sie in Ihrer Immobilie wohnen würden." />
+    <VideoFeature src="/videos/sayan-grundriss.mp4" poster="/images/video-grundriss-poster.webp" label="Animation: Grundriss wird zur eingerichteten Wohnung" href="/leistung/fotografie-und-expose/" linkLabel="Fotografie und Exposé" title="Aus einem Plan wird <em>ein Zuhause</em>" copy="Mit professionellen Fotos und gut aufbereiteten Grundrissen können sich Interessenten schon vor der Besichtigung vorstellen, wie sie in Ihrer Immobilie wohnen würden." />
 
     <section class="photo-strip" aria-label="Eindrücke aus Köln">
       <div class="photo-strip__head container" data-reveal>
-        <h2>Wir kennen jedes Veedel</h2>
+        <h2>Wir kennen <em>jedes Veedel</em></h2>
       </div>
       <div class="photo-strip__track">
         {[0, 1].map((copy) => (
@@ -174,7 +174,7 @@ const process = [
 
     <section class="section section--paper" id="objekte-vorschau">
       <div class="container">
-        <SectionHeader title="Aktuelle Angebote" linkLabel="Alle Angebote" linkHref="/immobilien/" />
+        <SectionHeader title="<em>Aktuelle Angebote</em>" linkLabel="Alle Angebote" linkHref="/immobilien/" />
         <div class="property-grid" data-reveal-group>
           {featuredProperties.map((property, index) => (
             <div data-reveal style={`--stagger:${index}`}>
@@ -187,7 +187,7 @@ const process = [
     </section>
 
 
-    <VideoFeature reverse src="/videos/sayan-lage.mp4" poster="/images/video-lage-poster.webp" label="Kamerafahrt von außen in eine Wohnung" href="/immobilienpreise-koeln/" linkLabel="Lagen und Preise in Köln" title="Auch die Lage zählt" copy="Wer eine Wohnung oder ein Haus sucht, achtet auch auf die Straße und die Nachbarschaft. Deshalb informieren wir Interessenten schon vor der Besichtigung über die Umgebung Ihrer Immobilie." />
+    <VideoFeature reverse src="/videos/sayan-lage.mp4" poster="/images/video-lage-poster.webp" label="Kamerafahrt von außen in eine Wohnung" href="/immobilienpreise-koeln/" linkLabel="Lagen und Preise in Köln" title="Auch <em>die Lage zählt</em>" copy="Wer eine Wohnung oder ein Haus sucht, achtet auch auf die Straße und die Nachbarschaft. Deshalb informieren wir Interessenten schon vor der Besichtigung über die Umgebung Ihrer Immobilie." />
 
     <PriceCheck />
 
@@ -195,7 +195,7 @@ const process = [
 
     <section class="section section--blue" id="ablauf">
       <div class="container">
-        <SectionHeader title="Vom ersten Termin bis zur Übergabe" lead="Während des gesamten Verkaufs haben Sie einen festen Ansprechpartner, der Sie auf dem Laufenden hält." />
+        <SectionHeader title="Vom ersten Termin <em>bis zur Übergabe</em>" lead="Während des gesamten Verkaufs haben Sie einen festen Ansprechpartner, der Sie auf dem Laufenden hält." />
         <div class="process" data-reveal-group>
           {process.map(([number, title, copy], i) => (
             <article data-reveal style={`--stagger:${i}`}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>
@@ -208,19 +208,19 @@ const process = [
       <div class="container discretion">
         <div class="discretion__media zoom-media" data-reveal><EditorialPhoto image={editorialImages.candanColumns} sizes="(max-width: 767px) 100vw, 45vw" /></div>
         <div data-reveal>
-          <h2>Immobilie diskret verkaufen</h2>
+          <h2>Immobilie <em>diskret verkaufen</em></h2>
           <p class="discretion__copy">Auf Wunsch verkaufen wir Ihre Immobilie ohne öffentliches Inserat. Wir sprechen dann gezielt Interessenten aus unserer Kartei mit über 10.000 Suchprofilen an. Welche Informationen wir weitergeben, entscheiden Sie.</p>
           <a class="button button--blue" href="/kontakt/">Diskreten Verkauf besprechen</a>
         </div>
       </div>
     </section>
 
-    <VideoFeature src="/videos/sayan-fassade.mp4" poster="/images/video-fassade-poster.webp" label="Kamerafahrt entlang einer modernen Fassade" href="/leistung/vermarktung/" linkLabel="Mehr zur Vermarktung" title="So vermarkten wir Ihre Immobilie" copy="Wir fotografieren und beschreiben Ihre Immobilie so, dass Interessenten die Besonderheiten schnell erkennen, vom Balkon bis zur Ausstattung." />
+    <VideoFeature src="/videos/sayan-fassade.mp4" poster="/images/video-fassade-poster.webp" label="Kamerafahrt entlang einer modernen Fassade" href="/leistung/vermarktung/" linkLabel="Mehr zur Vermarktung" title="So vermarkten wir <em>Ihre Immobilie</em>" copy="Wir fotografieren und beschreiben Ihre Immobilie so, dass Interessenten die Besonderheiten schnell erkennen, vom Balkon bis zur Ausstattung." />
 
     <section class="section section--white home-faq" id="faq" aria-labelledby="faq-title">
       <div class="container home-faq__layout">
         <div class="home-faq__intro" data-reveal>
-          <h2 id="faq-title">Häufige Fragen</h2>
+          <h2 id="faq-title"><em>Häufige Fragen</em></h2>
         </div>
         <div class="home-faq__questions">
           {faqQuestions.map(([question, answer]) => (
@@ -236,7 +236,7 @@ const process = [
 
     <section class="contact-cta section--brand" id="kontakt">
       <div class="container contact-cta__grid">
-        <div data-reveal><h2>Was haben Sie mit Ihrer Immobilie vor?</h2><p>Rufen Sie uns an oder schreiben Sie uns. Wir beraten Sie gern, auf Deutsch oder Türkisch.</p></div>
+        <div data-reveal><h2>Was haben Sie mit Ihrer Immobilie <em>vor?</em></h2><p>Rufen Sie uns an oder schreiben Sie uns. Wir beraten Sie gern, auf Deutsch oder Türkisch.</p></div>
         <div class="contact-cta__links" data-reveal>
           <a href="tel:+4922116892660"><small>Telefon</small><strong>+49 221 168 926 60</strong></a>
           <a href="mailto:info@sayan-immo.de"><small>E-Mail</small><strong>info@sayan-immo.de</strong></a>
@@ -306,7 +306,7 @@ const process = [
   .home-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(30 23 19 / .35) 0%, rgb(30 23 19 / .2) 40%, rgb(30 23 19 / .78) 100%), linear-gradient(90deg, rgb(30 23 19 / .55) 0%, transparent 70%); }
   .home-hero__copy { position: relative; z-index: 1; }
   .home-hero h1 { max-width: 24ch; color: #fff; }
-  .home-hero h1 em { padding-inline: .06em; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 96% / 100% .09em; font-style: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 900ms var(--ease-out-expo) 200ms; }
+  .home-hero h1 em { background-size: 100% .09em; background-position: 0 96%; }
   .js .home-hero h1:not(.is-visible) em { background-size: 0% .09em; }
   .home-hero__lead { max-width: 52ch; margin-top: 1.5rem; color: rgb(255 255 255 / .88); font-size: clamp(1.125rem, 1.4vw, 1.3rem); }
   .home-hero__actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.25rem; }

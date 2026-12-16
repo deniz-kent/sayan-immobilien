@@ -81,6 +81,11 @@ h2 { font-size: clamp(2.05rem, 3.4vw, 3.1rem); line-height: 1.08; }
 h3 { font-size: clamp(1.35rem, 1.7vw, 1.6rem); line-height: 1.2; letter-spacing: -.015em; }
 h4 { font-size: 1.125rem; font-weight: 600; }
 .section--dark h1, .section--dark h2, .section--dark h3, .section--dark-alt h2, .section--dark-alt h3, .section--blue h2, .section--blue h3 { color: #fff; }
+/* Akzent: Limetten-Marker statt Kursiv. Wird beim Einblenden gezogen. */
+h1 em, h2 em, h3 em, .mark { font-style: normal; background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-size: 100% .32em; background-position: 0 88%; padding-inline: .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 900ms var(--ease-out-expo) 200ms; }
+.js [data-reveal]:not(.is-visible) h1 em, .js [data-reveal]:not(.is-visible) h2 em, .js h2[data-reveal]:not(.is-visible) em { background-size: 0% .32em; }
+.section--brand h2 em, .section--brand h1 em { background-image: linear-gradient(#fff, #fff); }
+.section--blue h2 em, .section--dark h2 em, .section--dark-alt h2 em { color: #fff; }
 .section--blue { background: var(--blue); color: #fff; }
 
 
@@ -93,6 +98,7 @@ h4 { font-size: 1.125rem; font-weight: 600; }
 .section--light { background: var(--n-surface); color: var(--n-text-body); }
 .section--paper { background: var(--n-bg); color: var(--n-text-body); }
 .section--brand { background: var(--accent); color: var(--accent-ink); }
+.section--brand em { color: var(--accent-ink); }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: var(--section-head-gap); }
 .section-head > div { min-width: 0; }
 .section-head h2 { max-width: 26ch; }
@@ -198,9 +204,10 @@ h4 { font-size: 1.125rem; font-weight: 600; }
 
 [data-reveal] { opacity: 1; transform: none; filter: none; }
 .js [data-reveal] { opacity: 1; transform: none; filter: none; }
-.js [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(12px); }
-.js [data-reveal] { transition: opacity 500ms ease, transform 500ms ease; }
+.js [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(28px); }
+.js [data-reveal] { transition: opacity 900ms var(--ease-out-expo), transform 900ms var(--ease-out-expo); }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
+.js [data-reveal-group] > * { transition-delay: calc(var(--stagger, 0) * 110ms); }
 /* Bilder: langsamer Zoom beim Einblenden, leichter Parallax per JS. */
 .zoom-media { overflow: hidden; }
 .zoom-media img { transform: scale(1.08); transition: transform 1600ms var(--ease-out-expo); }

@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.28.1 · 2026.12.16
+
+Grüner Marker in den Überschriften, hochzählende Zahlen und gestaffeltes Einblenden sind zurück.
+
 ## 1.28.0 · 2026.12.16
 
 Baukasten-Look entfernt, auf Deutsch und Englisch:
