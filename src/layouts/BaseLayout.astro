@@ -63,44 +63,21 @@ const showAdvice = siteSettings.showAdvicePopup && (dePath === "/" || dePath ===
       document.documentElement.classList.add("js");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
-      const counters = document.querySelectorAll<HTMLElement>("[data-count]");
-      const formatFor = (el: HTMLElement) => (value: number) => el.dataset.plain ? String(value) : value.toLocaleString("de-DE");
-      const runCounter = (el: HTMLElement) => {
-        const format = formatFor(el);
-        const target = Number(el.dataset.count);
-        const start = Number(el.dataset.countFrom ?? 0);
-        if (reduced) { el.textContent = format(target); return; }
-        const duration = 1800;
-        const t0 = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - t0) / duration);
-          const eased = 1 - Math.pow(1 - p, 4);
-          el.textContent = format(Math.round(start + (target - start) * eased));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      };
       if (reduced) {
         revealItems.forEach((item) => item.classList.add("is-visible"));
-        counters.forEach(runCounter);
       } else {
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
               const el = entry.target as HTMLElement;
-              if (el.hasAttribute("data-count")) runCounter(el);
-              else el.classList.add("is-visible");
+              el.classList.add("is-visible");
               observer.unobserve(el);
             });
           },
           { threshold: 0, rootMargin: "0px 0px -8% 0px" },
         );
         revealItems.forEach((item) => observer.observe(item));
-        counters.forEach((item) => {
-          item.textContent = formatFor(item)(Number(item.dataset.countFrom ?? 0));
-          observer.observe(item);
-        });
 
         const parallax = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
         if (parallax.length) {

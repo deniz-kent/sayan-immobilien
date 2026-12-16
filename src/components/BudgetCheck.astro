@@ -6,8 +6,8 @@ const rows = lagen.map((l) => ({ n: l.name, b: l.bezirk, w: l.wohnung?.wert ?? n
 <section class="section section--white budget" id="budget" aria-labelledby="budget-title">
   <div class="container budget__grid">
     <div class="budget__intro" data-reveal>
-      <h2 id="budget-title">Was bekommen Sie <em>für Ihr Geld?</em></h2>
-      <p class="section-lead">Budget einstellen und sehen, wie viele Quadratmeter es dafür in jedem Veedel ungefähr gibt. Gerechnet mit den amtlichen Richtwerten, ohne Nebenkosten.</p>
+      <h2 id="budget-title">Was bekommen Sie für Ihr Geld?</h2>
+      <p class="section-lead">Stellen Sie Ihr Budget ein und sehen Sie, wie viele Quadratmeter Sie dafür in den einzelnen Veedeln ungefähr bekommen. Grundlage sind die amtlichen Richtwerte, ohne Nebenkosten.</p>
 
       <div class="budget__controls">
         <label class="budget__label" for="budget-range">Ihr Budget</label>
@@ -38,7 +38,7 @@ const rows = lagen.map((l) => ({ n: l.name, b: l.bezirk, w: l.wohnung?.wert ?? n
   .budget__intro { position: sticky; top: 7rem; }
   .budget .section-lead { margin-top: 1rem; color: var(--n-text-secondary); }
   .budget__controls { margin-top: 2rem; padding: 1.5rem; border-radius: 18px; background: var(--n-bg); }
-  .budget__label { display: block; color: var(--n-text-secondary); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .budget__label { display: block; color: var(--n-text-secondary); font-size: .875rem; font-weight: 500; }
   .budget__value { display: block; margin: .35rem 0 1rem; font: 600 clamp(2rem, 4vw, 2.75rem)/1 var(--font-display); }
   .budget input[type="range"] { width: 100%; accent-color: var(--ink); }
   .budget__scale { display: flex; justify-content: space-between; margin-top: .35rem; color: var(--n-text-secondary); font-size: .78rem; }
@@ -48,7 +48,7 @@ const rows = lagen.map((l) => ({ n: l.name, b: l.bezirk, w: l.wohnung?.wert ?? n
   .budget__extremes { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1.25rem; }
   .budget__extremes div { padding: 1.1rem 1.2rem; border-radius: 14px; background: var(--ink); color: #fff; }
   .budget__extremes div:last-child { border: 1px solid var(--n-border); background: #fff; color: var(--ink); }
-  .budget__extremes span { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+  .budget__extremes span { display: block; font-size: .875rem; font-weight: 500; opacity: .7; }
   .budget__extremes strong { display: block; margin: .35rem 0 .2rem; font: 600 1.9rem/1 var(--font-display); }
   .budget__extremes small { font-size: .88rem; opacity: .8; }
   .budget__list { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }

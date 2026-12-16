@@ -24,9 +24,9 @@ const startIndex = Math.max(0, lagen.findIndex((l) => l.name === "Sülz"));
   <div class="container">
     <div class="price-check__head" data-reveal>
       <div>
-        <h2 id="price-check-title">Erste Einschätzung <em>in 30 Sekunden.</em></h2>
+        <h2 id="price-check-title">Erste Einschätzung in 30 Sekunden</h2>
       </div>
-      <p class="price-check__lead">Stadtteil wählen, Wohnfläche eingeben, fertig. Die Spanne basiert auf den amtlichen Richtwerten des Gutachterausschusses Köln, Stand {stichtag}.</p>
+      <p class="price-check__lead">Wählen Sie Ihren Stadtteil und geben Sie die Wohnfläche ein. Die Spanne basiert auf den amtlichen Richtwerten des Gutachterausschusses Köln, Stand {stichtag}.</p>
     </div>
 
     <div class="price-check__grid" data-reveal>
@@ -56,8 +56,8 @@ const startIndex = Math.max(0, lagen.findIndex((l) => l.name === "Sülz"));
         <p class="pc-result__value" data-pc-range>–</p>
         <p class="pc-result__meta" data-pc-meta></p>
         <p class="pc-result__note" data-pc-note>Richtwerte gelten für ein typisches Referenzobjekt. Zustand, Ausstattung, Etage und Grundriss können den echten Wert deutlich verschieben.</p>
-        <a class="button pc-result__cta" href="/kontakt/#termin">Genauen Wert vor Ort ermitteln <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="pc-result__link" href="/immobilienpreise-koeln/">Alle 116 Lagen vergleichen →</a>
+        <a class="button pc-result__cta" href="/kontakt/#termin">Genauen Wert vor Ort ermitteln</a>
+        <a class="pc-result__link" href="/immobilienpreise-koeln/">Alle 116 Lagen vergleichen</a>
       </div>
     </div>
 
@@ -93,19 +93,19 @@ const startIndex = Math.max(0, lagen.findIndex((l) => l.name === "Sülz"));
   .pc-range__scale { display: flex; justify-content: space-between; color: var(--n-text-secondary); font-size: .85rem; }
 
   .pc-result { display: flex; flex-direction: column; padding: clamp(1.75rem, 3vw, 2.75rem); border-radius: 20px; background: var(--ink); color: #fff; }
-  .pc-result__label { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .pc-result__label { color: var(--accent); font-size: .875rem; font-weight: 500; }
   .pc-result__value { margin-top: .9rem; font: 500 clamp(2.1rem, 3.6vw, 3.2rem)/1.05 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .pc-result__meta { margin-top: 1rem; color: rgb(255 255 255 / .85); font-size: 1.05rem; }
   .pc-result__meta b { color: var(--accent); font-weight: 600; }
   .pc-result__note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / .15); color: rgb(255 255 255 / .65); font-size: .92rem; }
-  .pc-result__cta { margin-top: auto; justify-content: space-between; }
+  .pc-result__cta { margin-top: auto; }
   .pc-result__note + .pc-result__cta { margin-top: 1.75rem; }
   .pc-result__link { margin-top: 1rem; color: rgb(255 255 255 / .85); font-weight: 600; text-align: center; }
   .pc-result__link:hover { color: var(--accent); }
 
   .pc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
   .pc-facts div { display: grid; gap: .35rem; padding: 1.5rem 1.75rem; border: 1px solid var(--n-border); border-radius: 18px; }
-  .pc-facts span { color: var(--n-text-secondary); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .pc-facts span { color: var(--n-text-secondary); font-size: .875rem; font-weight: 500; }
   .pc-facts strong { font: 600 clamp(1.7rem, 2.4vw, 2.2rem)/1.1 var(--font-display); letter-spacing: -.02em; }
   .pc-facts small { color: var(--n-text-secondary); font-size: .95rem; }
 
@@ -144,7 +144,7 @@ const startIndex = Math.max(0, lagen.findIndex((l) => l.name === "Sülz"));
     const mid = wert * qm;
     range.textContent = `${eur(round(mid * 0.88))} – ${eur(round(mid * 1.12))} €`;
     const c = vorjahr ? ((wert - vorjahr) / vorjahr) * 100 : null;
-    const trend = c === null ? "" : ` · <b>${c > 0 ? "+" : c < 0 ? "−" : "±"}${Math.abs(c).toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %</b> ${document.documentElement.lang === "en" ? "year on year" : "zum Vorjahr"}`;
+    const trend = c === null ? "" : `, <b>${c > 0 ? "+" : c < 0 ? "−" : "±"}${Math.abs(c).toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %</b> ${document.documentElement.lang === "en" ? "year on year" : "zum Vorjahr"}`;
     meta.innerHTML = document.documentElement.lang === "en"
       ? `Standard value ${isHaus ? "house" : "apartment"} in ${row.n}: ${eur(wert)} €/m²${trend}`
       : `Richtwert ${isHaus ? "Haus" : "Wohnung"} in ${row.n}: ${eur(wert)} €/m²${trend}`;

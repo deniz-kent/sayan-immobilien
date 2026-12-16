@@ -11,7 +11,7 @@ const payload = stadtteile.map(({ d: _d, ...rest }) => rest);
   <div class="container">
     <div class="price-map__head" data-reveal>
       <div>
-        <h2 id="price-map-title">Köln auf <em>einen Blick.</em></h2>
+        <h2 id="price-map-title">Preiskarte Köln</h2>
         <p class="section-lead">Alle 86 Stadtteile, eingefärbt nach den amtlichen Richtwerten. Fahren Sie über die Karte oder tippen Sie auf einen Stadtteil.</p>
       </div>
       <div class="price-map__toggle" role="group" aria-label="Art der Immobilie">
@@ -46,7 +46,7 @@ const payload = stadtteile.map(({ d: _d, ...rest }) => rest);
             <div><dt>Haus</dt><dd data-p-haus></dd><small data-p-haus-trend></small></div>
           </dl>
           <p class="price-map__lagen"><span>Richtwertzonen:</span> <span data-p-lagen></span></p>
-          <a class="button" href="/kontakt/#termin">Bewertung vor Ort vereinbaren <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button" href="/kontakt/#termin">Bewertung vor Ort vereinbaren</a>
         </div>
       </aside>
     </div>
@@ -75,7 +75,7 @@ const payload = stadtteile.map(({ d: _d, ...rest }) => rest);
   .price-map__name { font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.15 var(--font-display); }
   .price-map__values { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1.25rem 0; }
   .price-map__values div { padding: .9rem 1rem; border-radius: 12px; background: rgb(255 255 255 / .07); }
-  .price-map__values dt { color: rgb(255 255 255 / .65); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .price-map__values dt { color: rgb(255 255 255 / .65); font-size: .875rem; font-weight: 500; }
   .price-map__values dd { margin: .35rem 0 .15rem; font: 600 1.35rem/1.1 var(--font-display); }
   .price-map__values small { color: var(--accent); font-size: .82rem; font-weight: 600; }
   .price-map__lagen { margin-bottom: 1.5rem; color: rgb(255 255 255 / .7); font-size: .88rem; text-align: left; }

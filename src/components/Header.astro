@@ -130,7 +130,7 @@ const liveLinks: Record<string, string> = {
   <button class="nav-backdrop" type="button" data-close-mega hidden aria-label="Navigation schließen"></button>
   <div class="top-bar">
     <div class="container top-bar__inner">
-      <a class="top-bar__rating" href={googleRating.url} target="_blank" rel="noopener"><strong>Google</strong> <span class="top-bar__stars" aria-hidden="true">★★★★★</span> <b>{googleRating.value.toLocaleString("de-DE")}</b> · {googleRating.count} Bewertungen</a>
+      <a class="top-bar__rating" href={googleRating.url} target="_blank" rel="noopener"><strong>Google</strong> <span class="top-bar__stars" aria-hidden="true">★★★★★</span> <b>{googleRating.value.toLocaleString("de-DE")}</b> aus {googleRating.count} Bewertungen</a>
       <div class="top-bar__links">
         <a href="tel:+4922116892660">0221 168 926 60</a>
         <a href="mailto:info@sayan-immo.de">info@sayan-immo.de</a>
@@ -167,7 +167,7 @@ const liveLinks: Record<string, string> = {
                 ))}
                 <a class="mega-promo" href={group.promoHref}>
                   <img src={group.promoImage} alt="" loading="lazy" width="800" height="520" />
-                  <span class="mega-promo__body"><strong>{group.promo}</strong><span>{group.promoText}</span><em>Mehr erfahren →</em></span>
+                  <span class="mega-promo__body"><strong>{group.promo}</strong><span>{group.promoText}</span></span>
                 </a>
               </div>
             </div>
@@ -175,7 +175,7 @@ const liveLinks: Record<string, string> = {
         ))}
       </nav>
 
-      <a class="nav-cta" href="/kontakt/#termin"><span class="nav-cta__dot" aria-hidden="true"></span>Termin vor Ort</a>
+      <a class="nav-cta" href="/kontakt/#termin">Termin vor Ort</a>
       <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>

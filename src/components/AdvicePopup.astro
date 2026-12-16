@@ -29,8 +29,8 @@ const autoOpen = Astro.url.pathname === "/";
     <h2 id="advice-title">Was ist Ihre Immobilie wert?</h2>
     <p id="advice-description">Kostenlos und unverbindlich. Wir kommen zu Ihnen und sagen Ihnen ehrlich, was Ihre Immobilie am Markt bringt.</p>
     <div class="advice-popup__actions">
-      <a class="advice-popup__btn advice-popup__btn--primary" href="/kontakt/#termin"><span><strong>Termin vor Ort vereinbaren</strong><small>Persönlich, genau, mit Preisempfehlung</small></span><span aria-hidden="true">→</span></a>
-      <a class="advice-popup__online" href="/leistung/formular/">Lieber erst online schätzen <span aria-hidden="true">→</span></a>
+      <a class="advice-popup__btn advice-popup__btn--primary" href="/kontakt/#termin"><span><strong>Termin vor Ort vereinbaren</strong><small>Persönlich, genau, mit Preisempfehlung</small></span></a>
+      <a class="advice-popup__online" href="/leistung/formular/">Lieber erst online schätzen</a>
     </div>
     <button class="advice-popup__later" type="button" data-close-advice>Später</button>
   </div>
@@ -61,7 +61,7 @@ const autoOpen = Astro.url.pathname === "/";
   .advice-popup:focus, .advice-popup:focus-visible { outline: 2px solid var(--ink, #241c18); outline-offset: -1px; }
   .advice-popup__band { display: flex; gap: .85rem; align-items: center; padding: .9rem 1rem .9rem 1.1rem; background: var(--accent); color: var(--accent-ink); }
   .advice-popup__band img { width: 2.75rem; height: 2.75rem; flex-shrink: 0; border: 2px solid #fff; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
-  .advice-popup__brand { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .advice-popup__brand { font-size: .875rem; font-weight: 500; }
   .advice-popup__since { font-size: .95rem; font-weight: 500; }
   .advice-popup__close { display: grid; place-items: center; flex-shrink: 0; width: 2.5rem; height: 2.5rem; margin-left: auto; border: 0; border-radius: 50%; background: rgb(255 255 255 / .55); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
   .advice-popup__close:hover { background: #fff; }

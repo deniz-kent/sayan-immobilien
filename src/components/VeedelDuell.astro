@@ -8,8 +8,8 @@ const defaults = ["Kalk", "Lindenthal"];
 <section class="section section--paper duel" id="veedel-duell" aria-labelledby="duel-title">
   <div class="container">
     <div class="duel__head" data-reveal>
-      <h2 id="duel-title">Veedel gegen <em>Veedel.</em></h2>
-      <p class="section-lead">Zwei Lagen wählen und direkt vergleichen: Preis, Entwicklung und wie viel Wohnung es fürs gleiche Geld gibt.</p>
+      <h2 id="duel-title">Veedel gegen Veedel</h2>
+      <p class="section-lead">Wählen Sie zwei Lagen und vergleichen Sie Preise, Entwicklung und Wohnfläche für das gleiche Budget.</p>
     </div>
 
     <div class="duel__arena" data-reveal style="--stagger:1">
@@ -40,7 +40,7 @@ const defaults = ["Kalk", "Lindenthal"];
   .duel__arena { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 2.5rem); }
   .duel__side { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 18px; background: #fff; }
   .duel__side[data-side="1"] { background: var(--ink); color: #fff; }
-  .duel__label { display: block; margin-bottom: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+  .duel__label { display: block; margin-bottom: .5rem; font-size: .875rem; font-weight: 500; opacity: .65; }
   .duel select { width: 100%; padding: .75rem 1rem; border: 1px solid var(--n-border); border-radius: 10px; background: #fff; color: var(--ink); font: 600 1.15rem var(--font-display); }
   .duel__bezirk { margin-top: .6rem; font-size: .88rem; opacity: .7; text-align: left; }
   .duel__stats { display: grid; gap: .6rem; margin: 1.25rem 0 0; }
@@ -53,7 +53,6 @@ const defaults = ["Kalk", "Lindenthal"];
   .duel__stats small.is-down, .duel__side[data-side="1"] .duel__stats small.is-down { color: #c2603f; }
   .duel__vs { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; translate: -50% -50%; border-radius: 50%; background: var(--accent); color: var(--ink); font: 800 .95rem var(--font-display); box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
   .duel__verdict { max-width: 56rem; margin: clamp(1.25rem, 3vw, 2rem) auto 0; font: 500 clamp(1.1rem, 1.6vw, 1.35rem)/1.5 var(--font-display); text-align: center; }
-  .duel__verdict strong { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 92% / 100% .3em; }
   @media (max-width: 767px) {
     .duel__arena { grid-template-columns: 1fr; }
     .duel__vs { top: 50%; }

@@ -20,7 +20,7 @@ const sections = [
           <p class="expose-price">{property.price}</p>
           <div class="expose-contact__team">
             <h2>Ihr Kontakt</h2>
-            <p>SAYAN Immobilien · Unser Team in Köln</p>
+            <p>SAYAN Immobilien Köln</p>
           </div>
           <div class="expose-contact__links">
             <a href="tel:+4922116892660">0221 / 168 926 60</a>
@@ -35,11 +35,11 @@ const sections = [
       </div>
       <div class="expose-details">
         <section class="expose-content-section">
-          <h2>Objektdaten.</h2>
+          <h2>Objektdaten</h2>
           <dl class="expose-facts">{property.facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
         </section>
-        {sections.map(([name, text]) => <section class="expose-content-section"><h2>{name}.</h2><p class="expose-copy">{text}</p></section>)}
-        {property.energy.length > 0 && <section class="expose-content-section"><h2>Energieausweis.</h2>
+        {sections.map(([name, text]) => <section class="expose-content-section"><h2>{name}</h2><p class="expose-copy">{text}</p></section>)}
+        {property.energy.length > 0 && <section class="expose-content-section"><h2>Energieausweis</h2>
           <dl class="expose-facts">{property.energy.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
         </section>}
       </div>

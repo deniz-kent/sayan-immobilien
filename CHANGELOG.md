@@ -1,5 +1,16 @@
 # Änderungen
 
+## 1.28.0 · 2026.12.16
+
+Baukasten-Look entfernt, auf Deutsch und Englisch:
+
+- Überschriften als normale Sätze, ohne grünen Marker und ohne Punkt am Ende. Nur der Header der Startseite behält die feine grüne Linie.
+- Nummern 01, 02, 03 entfernt. Nur echte Abläufe behalten 1, 2, 3.
+- Pfeile aus allen Buttons und Links entfernt, Textlinks sind stattdessen unterstrichen. Galerie-Pfeile bleiben.
+- Versalien mit Sperrung, Pillen-Labels, Badge auf dem Porträt, Punkte vor Texten und Häkchen-Kreise entfernt.
+- Zahlen zählen nicht mehr hoch, Einblenden ist kürzer und ohne Staffelung.
+- Startseite, Leistungen, Kontakt und Preise: Texte umformuliert. Die Texte des Kunden (Leistungen, Über uns, 10 gute Gründe) sind im Wortlaut unverändert.
+
 ## 1.27.0 · 2026.12.16
 
 Eyebrows (kleine Versal-Labels mit Strich über den Überschriften) auf allen Seiten entfernt, auch in Mega-Menü, Cookie-Banner und Wertkarte. „Immobilienmakler in Köln“ steht jetzt im Header-Text, das Datum der Richtwerte im Einleitungstext des Preis-Checks. Im Exposé bleiben Kaufen/Mieten, Lage und Reserviert als normale Textzeile.
