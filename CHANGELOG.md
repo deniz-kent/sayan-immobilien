@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.27.0 · 2026.12.16
+
+Eyebrows (kleine Versal-Labels mit Strich über den Überschriften) auf allen Seiten entfernt, auch in Mega-Menü, Cookie-Banner und Wertkarte. „Immobilienmakler in Köln“ steht jetzt im Header-Text, das Datum der Richtwerte im Einleitungstext des Preis-Checks. Im Exposé bleiben Kaufen/Mieten, Lage und Reserviert als normale Textzeile.
+
 ## 1.26.0 · 2026.11.09
 
 - Neu auf /immobilienpreise-koeln/: interaktive Preiskarte mit allen 86 Kölner Stadtteilen (Wohnung/Haus, Median der amtlichen Richtwerte, Info-Panel mit Trend und Richtwertzonen).

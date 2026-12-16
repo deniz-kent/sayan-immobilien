@@ -39,7 +39,6 @@ const top = [...lagen].sort((a, b) => Math.max(b.wohnung?.wert ?? 0, b.haus?.wer
       <div class="prices-hero__shade" aria-hidden="true"></div>
       <div class="container prices-hero__grid">
         <div class="prices-hero__copy" data-reveal>
-          <p class="eyebrow">Immobilienpreise · Köln · Stand {stichtag}</p>
           <h1>Immobilienpreise Köln 2026. Was Ihre Lage <em>wirklich wert ist.</em></h1>
           <p class="prices-hero__lead">Keine Angebotspreise aus Portalen, sondern die amtlichen Immobilienrichtwerte des Gutachterausschusses der Stadt Köln. Abgeleitet aus tatsächlich beurkundeten Kaufverträgen, für {lagen.length} Lagen im Stadtgebiet.</p>
           <div class="prices-hero__actions">
@@ -49,7 +48,6 @@ const top = [...lagen].sort((a, b) => Math.max(b.wohnung?.wert ?? 0, b.haus?.wer
         </div>
 
         <form class="value-card" action="/leistung/formular/" method="get" data-reveal>
-          <p class="value-card__eyebrow">Kostenlos · unverbindlich</p>
           <h2>Was ist Ihre Immobilie wert?</h2>
           <p class="value-card__lead">Die amtlichen Richtwerte für Köln, Stand {stichtag}.</p>
           <div class="value-card__stats">
@@ -79,7 +77,6 @@ const top = [...lagen].sort((a, b) => Math.max(b.wohnung?.wert ?? 0, b.haus?.wer
       <div class="container">
         <div class="table-head" data-reveal>
           <div>
-            <p class="eyebrow">Marktdaten · amtlich</p>
             <h2>Immobilienwerte, <em>transparent gemacht.</em></h2>
             <p class="section-lead">Die Datengrundlage, mit der wir bewerten. Durchsuchen, sortieren, vergleichen.</p>
           </div>
@@ -133,7 +130,6 @@ const top = [...lagen].sort((a, b) => Math.max(b.wohnung?.wert ?? 0, b.haus?.wer
     <section class="section section--paper">
       <div class="container">
         <div data-reveal>
-          <p class="eyebrow">Die teuersten Lagen</p>
           <h2>Wo Köln <em>am meisten kostet.</em></h2>
         </div>
         <div class="top-lagen" data-reveal-group>
@@ -159,7 +155,7 @@ const top = [...lagen].sort((a, b) => Math.max(b.wohnung?.wert ?? 0, b.haus?.wer
 
     <section class="contact-cta section--brand">
       <div class="container contact-cta__grid">
-        <div data-reveal><p class="eyebrow">Richtwert ist nicht Verkaufspreis</p><h2>Was ist <em>Ihre</em> Immobilie wert?</h2><p>Der Richtwert ist der Anfang. Was Ihre Immobilie am Markt bringt, sehen wir uns bei Ihnen vor Ort an. Kostenlos und unverbindlich.</p></div>
+        <div data-reveal><h2>Was ist <em>Ihre</em> Immobilie wert?</h2><p>Der Richtwert ist der Anfang. Was Ihre Immobilie am Markt bringt, sehen wir uns bei Ihnen vor Ort an. Kostenlos und unverbindlich.</p></div>
         <div class="contact-cta__links" data-reveal>
           <a href="/kontakt/#termin"><small>Persönlich</small><strong>Termin vor Ort vereinbaren</strong></a>
           <a href="/leistung/formular/"><small>Online</small><strong>Online-Bewertung starten</strong></a>
@@ -179,7 +175,6 @@ const top = [...lagen].sort((a, b) => Math.max(b.wohnung?.wert ?? 0, b.haus?.wer
   .prices-hero__media img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 40%; }
   .prices-hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(30 23 19 / .88) 0%, rgb(30 23 19 / .65) 50%, rgb(30 23 19 / .35) 100%); }
   .prices-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .prices-hero .eyebrow { color: rgb(255 255 255 / .82); }
   .prices-hero h1 { max-width: 16ch; color: #fff; }
   .prices-hero h1 em { background-size: 100% .09em; background-position: 0 96%; }
   .prices-hero__lead { max-width: 50ch; margin-top: 1.5rem; color: rgb(255 255 255 / .86); font-size: clamp(1.1rem, 1.3vw, 1.25rem); }
@@ -188,7 +183,6 @@ const top = [...lagen].sort((a, b) => Math.max(b.wohnung?.wert ?? 0, b.haus?.wer
   .prices-hero__link:hover { color: var(--accent); }
 
   .value-card { padding: clamp(1.5rem, 2.5vw, 2.25rem); border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 40px 80px -40px rgb(0 0 0 / .6); }
-  .value-card__eyebrow { color: var(--n-text-secondary); font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
   .value-card h2 { margin: .75rem 0 .5rem; font-size: clamp(1.6rem, 2.2vw, 2rem); }
   .value-card__lead { color: var(--n-text-secondary); font-size: 1rem; }
   .value-card__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 1.5rem 0; }
@@ -282,7 +276,7 @@ const top = [...lagen].sort((a, b) => Math.max(b.wohnung?.wert ?? 0, b.haus?.wer
 
   .contact-cta { padding-block: var(--section-space); }
   .contact-cta__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .contact-cta__grid > div > p:not(.eyebrow) { max-width: 46ch; margin-top: 1.5rem; font-size: 1.2rem; }
+  .contact-cta__grid > div > p { max-width: 46ch; margin-top: 1.5rem; font-size: 1.2rem; }
   .contact-cta__links { display: grid; }
   .contact-cta__links > a { display: grid; gap: .3rem; padding: 1.4rem 0; border-top: 1px solid rgb(36 28 24 / .22); transition: padding 300ms var(--ease-out-expo); }
   .contact-cta__links > a:hover { padding-left: .5rem; }

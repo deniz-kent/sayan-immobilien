@@ -22,7 +22,6 @@ const num = (slug: string) => String(services.findIndex((s) => s.slug === slug) 
     <section class="overview-hero">
       <div class="container overview-hero__grid">
         <div data-reveal>
-          <p class="eyebrow">Unsere Leistungen</p>
           <h1>Alles aus einer Hand. <em>Von A bis Z.</em></h1>
         </div>
         <div data-reveal>
@@ -57,7 +56,6 @@ const num = (slug: string) => String(services.findIndex((s) => s.slug === slug) 
     <section class="section section--white" id="alle-leistungen" aria-labelledby="all-services-title">
       <div class="container">
         <div class="section-intro" data-reveal>
-          <p class="eyebrow">Im Detail</p>
           <h2 id="all-services-title">Alle Leistungen, <em>sortiert nach Bereich.</em></h2>
         </div>
 
@@ -99,7 +97,7 @@ const num = (slug: string) => String(services.findIndex((s) => s.slug === slug) 
 
     <section class="contact-cta section--brand">
       <div class="container contact-cta__grid">
-        <div data-reveal><p class="eyebrow">Persönlich klären</p><h2>Sie wissen noch nicht, <em>wo Sie anfangen sollen?</em></h2><p>Beschreiben Sie uns kurz Ihr Vorhaben. Wir besprechen mit Ihnen, welche Schritte sinnvoll sind.</p></div>
+        <div data-reveal><h2>Sie wissen noch nicht, <em>wo Sie anfangen sollen?</em></h2><p>Beschreiben Sie uns kurz Ihr Vorhaben. Wir besprechen mit Ihnen, welche Schritte sinnvoll sind.</p></div>
         <div class="contact-cta__links" data-reveal>
           <a href="/kontakt/"><small>Persönlich</small><strong>Kontakt aufnehmen</strong></a>
           <a href="/leistung/formular/"><small>Online</small><strong>Online-Bewertung starten</strong></a>
@@ -160,7 +158,7 @@ const num = (slug: string) => String(services.findIndex((s) => s.slug === slug) 
 
   .contact-cta { padding-block: var(--section-space); }
   .contact-cta__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .contact-cta__grid > div > p:not(.eyebrow) { max-width: 46ch; margin-top: 1.5rem; font-size: 1.2rem; }
+  .contact-cta__grid > div > p { max-width: 46ch; margin-top: 1.5rem; font-size: 1.2rem; }
   .contact-cta__links { display: grid; }
   .contact-cta__links > a { display: grid; gap: .3rem; padding: 1.4rem 0; border-top: 1px solid rgb(36 28 24 / .22); transition: padding 300ms var(--ease-out-expo); }
   .contact-cta__links > a:hover { padding-left: .5rem; }

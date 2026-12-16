@@ -5,7 +5,7 @@ const partners = [
 ] as const;
 ---
 <section class="partner-marquee" aria-labelledby="partners-title">
-  <div class="container partner-marquee__head"><div><p class="eyebrow">Gut vernetzt</p><h2 id="partners-title">Partner & Netzwerk</h2></div><button type="button" data-marquee-toggle aria-pressed="false">Laufleiste pausieren <span aria-hidden="true">Ⅱ</span></button></div>
+  <div class="container partner-marquee__head"><div><h2 id="partners-title">Partner & Netzwerk</h2></div><button type="button" data-marquee-toggle aria-pressed="false">Laufleiste pausieren <span aria-hidden="true">Ⅱ</span></button></div>
   <div class="partner-marquee__viewport"><div class="partner-marquee__track" data-partner-track>
     {[false, true].map((duplicate) => <div class="partner-marquee__group" aria-hidden={duplicate || undefined}>{partners.map(([file, name, height]) => <div class="partner-marquee__item"><img src={`/partners/${file}-2026.png`} alt={duplicate ? "" : name} style={`height: ${height}rem`} loading="eager" decoding="async" /><span>{name}</span></div>)}</div>)}
   </div></div>
@@ -13,7 +13,6 @@ const partners = [
 <style>
   .partner-marquee { padding-block: 1.75rem; overflow: hidden; border-top: 1px solid var(--n-border); background: var(--n-bg); }
   .partner-marquee__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-  .partner-marquee .eyebrow { margin-bottom: .4rem; padding: 0; border: 0; background: none; font-size: .72rem; }
   .partner-marquee h2 { font-size: 1.25rem; text-transform: none; }
   .partner-marquee button { min-height: 2.75rem; padding: .5rem .8rem; border: 1px solid var(--n-border); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-size: .75rem; cursor: pointer; }
   .partner-marquee__viewport { overflow: hidden; }

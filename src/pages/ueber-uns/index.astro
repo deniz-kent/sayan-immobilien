@@ -44,7 +44,6 @@ const reasons = [
     <section class="about-hero">
       <div class="container about-hero__grid">
         <div data-reveal>
-          <p class="eyebrow">Über uns</p>
           <h1>Ihr Immobilienpartner <em>an Ihrer Seite.</em></h1>
           <p class="about-hero__lead">Das erprobte Team von SAYAN Immobilien Köln steht für fachkundige, seriöse und engagierte Vermittlungsarbeit. Wir führen Verkäufer und Käufer, Vermieter und Mieter zusammen, zum Wohle aller Beteiligten.</p>
         </div>
@@ -66,7 +65,6 @@ const reasons = [
     <section class="section section--white">
       <div class="container story">
         <div class="story__intro" data-reveal>
-          <p class="eyebrow">Werdegang</p>
           <h2>Gelernt. Studiert. <em>Aufgebaut.</em></h2>
           <p>SAYAN Immobilien Köln ist ein inhabergeführtes und bankenunabhängiges Unternehmen. Inhaber der Firma SAYAN Immobilien Köln ist Candan Sayan.</p>
           <p>Nach seiner Ausbildung war er im selben Unternehmen für die Vermietung und den Verkauf von Wohn- und Gewerbeimmobilien zuständig. Zu seinen Aufgabengebieten gehörten neben der klassischen Vermittlung auch der Aufbau der Marketing-Abteilung sowie die Einführung von neuen Vertriebsstrategien.</p>
@@ -118,7 +116,6 @@ const reasons = [
       <div class="container">
         <header class="section-head" data-reveal>
           <div>
-            <p class="eyebrow">Team</p>
             <h2>Erfahrung, <em>die Sie vor Ort spüren.</em></h2>
             <p class="section-lead">Das dürfen Sie von uns erwarten: persönliche Beratung, Engagement, Flexibilität und viel Sachverstand. Unser Team kennt den lokalen Immobilienmarkt und bildet sich regelmäßig weiter, unter anderem in rechtlichen Fragen und im Immobilien-Marketing.</p>
           </div>
@@ -138,13 +135,12 @@ const reasons = [
       </div>
     </section>
 
-    <VideoFeature src="/videos/sayan-hero-1080-v2.mp4" poster="/images/sayan-hero-poster-v2.webp" label="Blick aus einer Wohnung auf den Kölner Dom" href="/immobilienpreise-koeln/" linkLabel="Lagen und Preise in Köln" eyebrow="Unser Markt" title="Köln ist <em>unser Zuhause.</em>" copy="Seit 1998 vermitteln wir Wohn- und Geschäftsimmobilien in Köln und ganz Nordrhein-Westfalen. Wir kennen die Veedel, die Preise und die Menschen, die hier kaufen und verkaufen." />
+    <VideoFeature src="/videos/sayan-hero-1080-v2.mp4" poster="/images/sayan-hero-poster-v2.webp" label="Blick aus einer Wohnung auf den Kölner Dom" href="/immobilienpreise-koeln/" linkLabel="Lagen und Preise in Köln" title="Köln ist <em>unser Zuhause.</em>" copy="Seit 1998 vermitteln wir Wohn- und Geschäftsimmobilien in Köln und ganz Nordrhein-Westfalen. Wir kennen die Veedel, die Preise und die Menschen, die hier kaufen und verkaufen." />
 
     <section class="section section--blue" id="warum-wir">
       <div class="container">
         <header class="section-head" data-reveal>
           <div>
-            <p class="eyebrow">Warum wir</p>
             <h2>10 gute Gründe für <em>SAYAN Immobilien.</em></h2>
           </div>
         </header>
@@ -163,7 +159,7 @@ const reasons = [
 
     <section class="contact-cta section--brand">
       <div class="container contact-cta__grid">
-        <div data-reveal><p class="eyebrow">Kontakt</p><h2>Was dürfen wir <em>für Sie tun?</em></h2><p>Kontaktieren Sie uns unverbindlich. Wir freuen uns auf Sie.</p></div>
+        <div data-reveal><h2>Was dürfen wir <em>für Sie tun?</em></h2><p>Kontaktieren Sie uns unverbindlich. Wir freuen uns auf Sie.</p></div>
         <div class="contact-cta__links" data-reveal>
           <a href="tel:+4922116892660"><small>Telefon</small><strong>0221 168 926 60</strong></a>
           <a href="mailto:info@sayan-immo.de"><small>E-Mail</small><strong>info@sayan-immo.de</strong></a>
@@ -203,7 +199,7 @@ const reasons = [
     .about-gallery__grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 11rem; }
     .about-gallery__item--tall { grid-column: span 2; grid-row: span 2; }
   }
-  .story__intro p:not(.eyebrow) { max-width: 50ch; margin-top: 1.25rem; color: var(--n-text-secondary); }
+  .story__intro p { max-width: 50ch; margin-top: 1.25rem; color: var(--n-text-secondary); }
   .timeline { display: grid; margin: 0; padding: 0; list-style: none; }
   .timeline li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.5rem; padding: 1.75rem 0; border-top: 1px solid var(--n-border); }
   .timeline__year { color: var(--blue); font: 600 2rem/1 var(--font-display); }
@@ -235,7 +231,7 @@ const reasons = [
 
   .contact-cta { padding-block: var(--section-space); }
   .contact-cta__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .contact-cta__grid > div > p:not(.eyebrow) { max-width: 46ch; margin-top: 1.5rem; font-size: 1.2rem; }
+  .contact-cta__grid > div > p { max-width: 46ch; margin-top: 1.5rem; font-size: 1.2rem; }
   .contact-cta__links { display: grid; }
   .contact-cta__links > a, .contact-cta__links > span { display: grid; gap: .3rem; padding: 1.4rem 0; border-top: 1px solid rgb(36 28 24 / .22); }
   .contact-cta__links small { font-size: .95rem; font-weight: 500; }

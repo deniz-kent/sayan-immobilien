@@ -16,7 +16,7 @@ type NavGroup = {
   label: string;
   href?: string;
   columns?: { title: string; links: string[] }[];
-  promoEyebrow?: string; promo?: string; promoText?: string; promoHref?: string; promoImage?: string;
+  promo?: string; promoText?: string; promoHref?: string; promoImage?: string;
 };
 const groups: NavGroup[] = [
   {
@@ -25,7 +25,6 @@ const groups: NavGroup[] = [
       { title: "Angebote", links: ["Immobilien kaufen", "Immobilien mieten", "Alle Angebote"] },
       { title: "Nichts Passendes dabei?", links: ["Suchprofil anlegen", "Finanzierung"] },
     ],
-    promoEyebrow: "Kostenlos · unverbindlich",
     promo: "Suchprofil anlegen",
     promoText: "Passende Angebote direkt von uns, auch Objekte, die nicht öffentlich inseriert sind.",
     promoHref: "/suchservice/",
@@ -38,7 +37,6 @@ const groups: NavGroup[] = [
       { title: "So vermarkten wir", links: ["Fotografie", "Home Staging", "360-Grad-Rundgang", "Besichtigungen"] },
       { title: "Für Profis", links: ["Bauträgervertrieb", "Portfoliovertrieb", "Tippgeber"] },
     ],
-    promoEyebrow: "Der erste Schritt",
     promo: "Was ist Ihre Immobilie wert?",
     promoText: "Online in wenigen Minuten oder persönlich vor Ort.",
     promoHref: "/leistung/formular/",
@@ -50,7 +48,6 @@ const groups: NavGroup[] = [
       { title: "Wert erfahren", links: ["Online bewerten", "Bewertung vor Ort", "Wertermittlung", "Energieausweis"] },
       { title: "Marktdaten", links: ["Immobilienpreise Köln", "Alle Stadtteile & Preise"] },
     ],
-    promoEyebrow: "Kostenlos · unverbindlich",
     promo: "Bewertung vor Ort",
     promoText: "Wir sehen uns Ihre Immobilie an und nennen Ihnen einen realistischen Preis.",
     promoHref: "/kontakt/#termin",
@@ -170,7 +167,7 @@ const liveLinks: Record<string, string> = {
                 ))}
                 <a class="mega-promo" href={group.promoHref}>
                   <img src={group.promoImage} alt="" loading="lazy" width="800" height="520" />
-                  <span class="mega-promo__body"><small>{group.promoEyebrow}</small><strong>{group.promo}</strong><span>{group.promoText}</span><em>Mehr erfahren →</em></span>
+                  <span class="mega-promo__body"><strong>{group.promo}</strong><span>{group.promoText}</span><em>Mehr erfahren →</em></span>
                 </a>
               </div>
             </div>

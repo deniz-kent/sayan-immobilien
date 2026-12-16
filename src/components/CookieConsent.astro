@@ -4,7 +4,6 @@
 ---
 <aside class="consent" data-consent hidden aria-labelledby="consent-title" aria-describedby="consent-text">
   <div class="consent__main">
-    <p class="consent__eyebrow">Datenschutz</p>
     <h2 id="consent-title">Ihre Privatsphäre ist uns wichtig.</h2>
     <p id="consent-text">Wir verwenden nur technisch notwendige Speicherungen. Für die Online-Immobilienbewertung und das Suchprofil binden wir mit Ihrer Zustimmung den Dienst BOTTIMMO ein. Sie können Ihre Auswahl jederzeit im Footer unter Datenschutzeinstellungen ändern. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
 
@@ -31,9 +30,8 @@
   .consent { position: fixed; z-index: 700; right: 1rem; bottom: 1rem; left: 1rem; width: min(calc(100% - 2rem), 60rem); margin-inline: auto; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--n-border); border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgb(30 23 19 / .22); }
   .consent:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: clamp(1.25rem, 3vw, 2.5rem); animation: consent-in 500ms cubic-bezier(.16, 1, .3, 1) both; }
   @keyframes consent-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  .consent__eyebrow { margin-bottom: .5rem; color: var(--n-text-secondary); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
   .consent h2 { max-width: none; color: var(--ink); font-size: clamp(1.3rem, 2vw, 1.6rem); }
-  .consent__main > p:not(.consent__eyebrow) { max-width: 64ch; margin-top: .6rem; color: var(--n-text-secondary); font-size: .9rem; }
+  .consent__main > p { max-width: 64ch; margin-top: .6rem; color: var(--n-text-secondary); font-size: .9rem; }
   .consent a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
   .consent__settings { display: grid; gap: .6rem; margin-top: 1.1rem; }
   .consent__settings[hidden] { display: none; }

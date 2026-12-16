@@ -15,7 +15,7 @@ const sections = [
     <div class="expose-layout">
       <aside class="expose-aside">
         <div class="expose-contact">
-          <p class="eyebrow">{[typeLabel, property.location, property.status === 'Reserviert' ? 'Reserviert' : ''].filter(Boolean).join(' · ')}</p>
+          <p class="expose-meta">{[typeLabel, property.location, property.status === 'Reserviert' ? 'Reserviert' : ''].filter(Boolean).join(' · ')}</p>
           <h1>{property.title}</h1>
           <p class="expose-price">{property.price}</p>
           <div class="expose-contact__team">
@@ -61,8 +61,8 @@ const sections = [
   .expose-copy { max-width: 68ch; color: var(--n-text-secondary); white-space: pre-line; overflow-wrap: anywhere; }
   .expose-aside { grid-area: summary; position: sticky; top: 6rem; }
   .expose-contact { padding: 1.25rem; border: 1px solid var(--n-border); border-radius: var(--radius-card); background: #fff; }
-  .expose-contact .eyebrow { max-width: 100%; }
-  .expose-contact h1 { margin-top: 1.25rem; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.25; text-transform: none; letter-spacing: -.02em; max-width: none; overflow-wrap: anywhere; }
+  .expose-meta { color: var(--n-text-secondary); font-size: .95rem; }
+  .expose-contact h1 { margin-top: .4rem; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.25; text-transform: none; letter-spacing: -.02em; max-width: none; overflow-wrap: anywhere; }
   .expose-price { display: inline-block; margin-top: 1.25rem; padding: .5rem 1rem; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
   .expose-contact__team { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--n-border); }
   .expose-contact__team h2 { margin-bottom: .25rem; font-size: 1rem; text-transform: none; letter-spacing: 0; }

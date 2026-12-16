@@ -83,10 +83,9 @@ const process = [
       </div>
       <div class="home-hero__shade" aria-hidden="true"></div>
       <div class="container home-hero__copy">
-        <p class="eyebrow" data-reveal>Immobilienmakler in Köln</p>
         <h1 data-reveal style="--stagger:1">Wir kümmern uns.<br /> <em>Seit 1998 an Ihrer Seite.</em></h1>
         <p class="home-hero__lead" data-reveal>
-          Ehrliche Bewertung vor Ort. Vermarktung mit System. Ein Ansprechpartner bis zum Notar.
+          Ihr Immobilienmakler in Köln. Ehrliche Bewertung vor Ort. Vermarktung mit System. Ein Ansprechpartner bis zum Notar.
         </p>
         <div class="home-hero__actions" data-reveal>
           <a class="button" href="/kontakt/#termin">Bewertung vor Ort vereinbaren <span class="arrow" aria-hidden="true">→</span></a>
@@ -110,7 +109,7 @@ const process = [
 
     <section class="section section--paper" id="bewertung">
       <div class="container">
-        <SectionHeader eyebrow="Der erste Schritt zum Verkauf" title="Was ist Ihre Immobilie <em>wirklich wert?</em>" lead="Schnell online oder gründlich vor Ort. Beides ist unverbindlich. Für einen Verkauf empfehlen wir den Termin, weil kein Rechner Ihren Grundriss, Ihre Lage und Ihren Zustand so sieht wie wir." />
+        <SectionHeader title="Was ist Ihre Immobilie <em>wirklich wert?</em>" lead="Schnell online oder gründlich vor Ort. Beides ist unverbindlich. Für einen Verkauf empfehlen wir den Termin, weil kein Rechner Ihren Grundriss, Ihre Lage und Ihren Zustand so sieht wie wir." />
         <ValuationOptions />
       </div>
     </section>
@@ -123,7 +122,6 @@ const process = [
         </div>
         <div class="career__copy">
           <div data-reveal>
-            <p class="eyebrow">Unser Werdegang</p>
             <h2>28 Jahre Erfahrung. <em>Persönlich für Sie.</em></h2>
             <p class="career__lead">Candan Sayan hat den Beruf von Grund auf gelernt, SAYAN Immobilien aufgebaut und über 500 Verkäufe begleitet. Diese Erfahrung steckt in jeder Bewertung.</p>
           </div>
@@ -142,7 +140,7 @@ const process = [
 
     <section class="section section--paper" id="leistungen">
       <div class="container">
-        <SectionHeader eyebrow="Leistungen" title="Vier Dinge, die wir <em>richtig gut</em> können." linkLabel="Alle Leistungen" linkHref="/leistung/" />
+        <SectionHeader title="Vier Dinge, die wir <em>richtig gut</em> können." linkLabel="Alle Leistungen" linkHref="/leistung/" />
         <div class="services" data-reveal-group>
           {services.map((service, i) => (
             <a class="service" href={service.href} data-reveal style={`--stagger:${i}`}>
@@ -160,11 +158,10 @@ const process = [
     </section>
 
 
-    <VideoFeature src="/videos/sayan-grundriss.mp4" poster="/images/video-grundriss-poster.webp" label="Animation: Grundriss wird zur eingerichteten Wohnung" href="/leistung/fotografie-und-expose/" linkLabel="Fotografie und Exposé" eyebrow="Grundriss und Raumgefühl" title="Aus einem Plan wird <em>ein Zuhause.</em>" copy="Käufer kaufen keine Quadratmeter. Sie kaufen Räume, in denen sie sich ihr Leben vorstellen können. Genau so zeigen wir Ihre Immobilie." />
+    <VideoFeature src="/videos/sayan-grundriss.mp4" poster="/images/video-grundriss-poster.webp" label="Animation: Grundriss wird zur eingerichteten Wohnung" href="/leistung/fotografie-und-expose/" linkLabel="Fotografie und Exposé" title="Aus einem Plan wird <em>ein Zuhause.</em>" copy="Käufer kaufen keine Quadratmeter. Sie kaufen Räume, in denen sie sich ihr Leben vorstellen können. Genau so zeigen wir Ihre Immobilie." />
 
     <section class="photo-strip" aria-label="Eindrücke aus Köln">
       <div class="photo-strip__head container" data-reveal>
-        <p class="eyebrow">Unser Markt</p>
         <h2>Wir kennen jedes <em>Veedel.</em></h2>
       </div>
       <div class="photo-strip__track">
@@ -180,7 +177,7 @@ const process = [
 
     <section class="section section--paper" id="objekte-vorschau">
       <div class="container">
-        <SectionHeader eyebrow="Immobilien" title="Aktuell bei uns <em>im Angebot.</em>" linkLabel="Alle Angebote" linkHref="/immobilien/" />
+        <SectionHeader title="Aktuell bei uns <em>im Angebot.</em>" linkLabel="Alle Angebote" linkHref="/immobilien/" />
         <div class="property-grid" data-reveal-group>
           {featuredProperties.map((property, index) => (
             <div data-reveal style={`--stagger:${index}`}>
@@ -193,7 +190,7 @@ const process = [
     </section>
 
 
-    <VideoFeature reverse src="/videos/sayan-lage.mp4" poster="/images/video-lage-poster.webp" label="Kamerafahrt von außen in eine Wohnung" href="/immobilienpreise-koeln/" linkLabel="Lagen und Preise in Köln" eyebrow="Lage und Umgebung" title="Die Umgebung <em>verkauft mit.</em>" copy="Straße, Nachbarschaft, der erste Eindruck an der Tür. Wir zeigen, was rund um Ihre Immobilie zählt, bevor jemand zur Besichtigung kommt." />
+    <VideoFeature reverse src="/videos/sayan-lage.mp4" poster="/images/video-lage-poster.webp" label="Kamerafahrt von außen in eine Wohnung" href="/immobilienpreise-koeln/" linkLabel="Lagen und Preise in Köln" title="Die Umgebung <em>verkauft mit.</em>" copy="Straße, Nachbarschaft, der erste Eindruck an der Tür. Wir zeigen, was rund um Ihre Immobilie zählt, bevor jemand zur Besichtigung kommt." />
 
     <PriceCheck />
 
@@ -201,7 +198,7 @@ const process = [
 
     <section class="section section--blue" id="ablauf">
       <div class="container">
-        <SectionHeader eyebrow="So arbeiten wir" title="Vom ersten Termin bis zur <em>Übergabe.</em>" lead="Vier Schritte, ein Ansprechpartner. Sie wissen jederzeit, wo Ihr Verkauf steht." />
+        <SectionHeader title="Vom ersten Termin bis zur <em>Übergabe.</em>" lead="Vier Schritte, ein Ansprechpartner. Sie wissen jederzeit, wo Ihr Verkauf steht." />
         <div class="process" data-reveal-group>
           {process.map(([number, title, copy], i) => (
             <article data-reveal style={`--stagger:${i}`}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>
@@ -214,7 +211,6 @@ const process = [
       <div class="container discretion">
         <div class="discretion__media zoom-media" data-reveal><EditorialPhoto image={editorialImages.candanColumns} sizes="(max-width: 767px) 100vw, 45vw" /></div>
         <div data-reveal>
-          <p class="eyebrow">Diskrete Vermarktung</p>
           <h2>Nicht jede Immobilie braucht <em>Öffentlichkeit.</em></h2>
           <p class="discretion__copy">Kein Inserat, keine Fotos im Netz, keine Nachbarn, die fragen. Wir bieten Ihre Immobilie gezielt Interessenten aus über 10.000 Suchprofilen an. Was wir weitergeben, entscheiden Sie.</p>
           <a class="button button--blue" href="/kontakt/">Diskreten Verkauf besprechen <span class="arrow" aria-hidden="true">→</span></a>
@@ -222,12 +218,11 @@ const process = [
       </div>
     </section>
 
-    <VideoFeature src="/videos/sayan-fassade.mp4" poster="/images/video-fassade-poster.webp" label="Kamerafahrt entlang einer modernen Fassade" href="/leistung/vermarktung/" linkLabel="So vermarkten wir" eyebrow="Architektur im Detail" title="Qualität, <em>die man sieht.</em>" copy="Fassade, Balkone, Materialien. Was Ihre Immobilie wertvoll macht, setzen wir so in Szene, dass Interessenten es auf den ersten Blick erkennen." />
+    <VideoFeature src="/videos/sayan-fassade.mp4" poster="/images/video-fassade-poster.webp" label="Kamerafahrt entlang einer modernen Fassade" href="/leistung/vermarktung/" linkLabel="So vermarkten wir" title="Qualität, <em>die man sieht.</em>" copy="Fassade, Balkone, Materialien. Was Ihre Immobilie wertvoll macht, setzen wir so in Szene, dass Interessenten es auf den ersten Blick erkennen." />
 
     <section class="section section--white home-faq" id="faq" aria-labelledby="faq-title">
       <div class="container home-faq__layout">
         <div class="home-faq__intro" data-reveal>
-          <p class="eyebrow">Häufige Fragen</p>
           <h2 id="faq-title">Gut zu wissen, <em>bevor es losgeht.</em></h2>
         </div>
         <div class="home-faq__questions">
@@ -244,7 +239,7 @@ const process = [
 
     <section class="contact-cta section--brand" id="kontakt">
       <div class="container contact-cta__grid">
-        <div data-reveal><p class="eyebrow">Sprechen Sie mit uns</p><h2>Was haben Sie mit Ihrer Immobilie <em>vor?</em></h2><p>Ein Anruf reicht. Wir hören zu, schätzen ehrlich ein und sagen Ihnen, was sinnvoll ist. Auf Deutsch oder Türkisch.</p></div>
+        <div data-reveal><h2>Was haben Sie mit Ihrer Immobilie <em>vor?</em></h2><p>Ein Anruf reicht. Wir hören zu, schätzen ehrlich ein und sagen Ihnen, was sinnvoll ist. Auf Deutsch oder Türkisch.</p></div>
         <div class="contact-cta__links" data-reveal>
           <a href="tel:+4922116892660"><small>Telefon</small><strong>+49 221 168 926 60</strong></a>
           <a href="mailto:info@sayan-immo.de"><small>E-Mail</small><strong>info@sayan-immo.de</strong></a>
@@ -313,11 +308,10 @@ const process = [
   @keyframes hero-zoom { from { opacity: 0; scale: 1.08; } to { opacity: 1; scale: 1; } }
   .home-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(30 23 19 / .35) 0%, rgb(30 23 19 / .2) 40%, rgb(30 23 19 / .78) 100%), linear-gradient(90deg, rgb(30 23 19 / .55) 0%, transparent 70%); }
   .home-hero__copy { position: relative; z-index: 1; }
-  .home-hero .eyebrow { color: var(--accent); }
   .home-hero h1 { max-width: 24ch; color: #fff; }
   .home-hero h1 em { background-size: 100% .09em; background-position: 0 96%; }
   .js .home-hero h1:not(.is-visible) em { background-size: 0% .09em; }
-  .home-hero__lead { max-width: 46ch; margin-top: 1.5rem; color: rgb(255 255 255 / .88); font-size: clamp(1.125rem, 1.4vw, 1.3rem); }
+  .home-hero__lead { max-width: 52ch; margin-top: 1.5rem; color: rgb(255 255 255 / .88); font-size: clamp(1.125rem, 1.4vw, 1.3rem); }
   .home-hero__actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.25rem; }
   .button--ghost { border-color: rgb(255 255 255 / .55); background: rgb(255 255 255 / .06); color: #fff; backdrop-filter: blur(6px); }
   .button--ghost:hover { background: rgb(255 255 255 / .16); filter: none; }
@@ -400,7 +394,7 @@ const process = [
 
   .contact-cta { padding-block: var(--section-space); }
   .contact-cta__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .contact-cta__grid > div > p:not(.eyebrow) { max-width: 46ch; margin-top: 1.5rem; font-size: 1.2rem; }
+  .contact-cta__grid > div > p { max-width: 46ch; margin-top: 1.5rem; font-size: 1.2rem; }
   .contact-cta__links { display: grid; }
   .contact-cta__links > a, .contact-cta__links > span { display: grid; gap: .3rem; padding: 1.4rem 0; border-top: 1px solid rgb(36 28 24 / .22); transition: padding 300ms var(--ease-out-expo); }
   .contact-cta__links > a:hover { padding-left: .5rem; }

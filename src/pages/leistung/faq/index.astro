@@ -9,7 +9,7 @@ import { faqQuestions } from "../../../data/faq";
 <BaseLayout title="Häufige Fragen | SAYAN Immobilien Köln" description="Antworten auf häufige Fragen zum Immobilienverkauf und zur Vermietung.">
   <Header />
   <main id="main">
-    <section class="page-hero faq-hero"><div class="container"><div><p class="eyebrow">Gut zu wissen</p><h1>Häufige Fragen</h1><p>Hier finden Sie Antworten auf Fragen, die uns Eigentümer häufig stellen.</p></div><div class="faq-hero__photo"><EditorialPhoto image={editorialImages.company} priority /></div></div></section>
+    <section class="page-hero faq-hero"><div class="container"><div><h1>Häufige Fragen</h1><p>Hier finden Sie Antworten auf Fragen, die uns Eigentümer häufig stellen.</p></div><div class="faq-hero__photo"><EditorialPhoto image={editorialImages.company} priority /></div></div></section>
     <section class="section section--paper"><div class="container faq-content">
       {faqQuestions.map(([question, answer]) => <article><h2>{question}</h2><p>{answer}</p></article>)}
       <p>Ihre Frage ist nicht dabei? <a href="/kontakt/">Sprechen Sie mit uns</a></p>

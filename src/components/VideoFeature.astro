@@ -4,14 +4,13 @@ interface Props {
   src: string;
   poster: string;
   label: string;
-  eyebrow: string;
   title: string;
   copy: string;
   reverse?: boolean;
   href: string;
   linkLabel: string;
 }
-const { src, poster, label, eyebrow, title, copy, reverse = false, href, linkLabel } = Astro.props;
+const { src, poster, label, title, copy, reverse = false, href, linkLabel } = Astro.props;
 ---
 <section class:list={["video-feature", { "video-feature--reverse": reverse }]}>
   <div class="container video-feature__grid">
@@ -22,7 +21,6 @@ const { src, poster, label, eyebrow, title, copy, reverse = false, href, linkLab
       </video>
     </a>
     <div class="video-feature__copy" data-reveal style="--stagger:1">
-      <p class="eyebrow">{eyebrow}</p>
       <h2 set:html={title} />
       <p class="video-feature__text">{copy}</p>
       <a class="button video-feature__link" href={href}>{linkLabel} <span class="arrow" aria-hidden="true">→</span></a>
@@ -39,7 +37,6 @@ const { src, poster, label, eyebrow, title, copy, reverse = false, href, linkLab
   /* Video erst zeigen, wenn es wirklich läuft; bis dahin bleibt das Standbild stehen. */
   .video-feature video { opacity: 0; transition: opacity .5s ease; }
   .video-feature video.is-playing { opacity: 1; }
-  .video-feature .eyebrow { color: var(--accent); }
   .video-feature__media { display: block; transition: transform 600ms var(--ease-out-expo, ease); }
   .video-feature__media:hover { transform: scale(1.01); }
   .video-feature__link { margin-top: 2rem; }
