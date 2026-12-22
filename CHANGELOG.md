@@ -1,5 +1,15 @@
 # Änderungen
 
+## 1.29.0 · 2026.12.22
+
+Website auf Eigentümer und Verkäufer ausgerichtet:
+
+- Google-Bewertung aus der oberen Leiste entfernt. Telefon und E-Mail stehen jetzt links, Termin und Sprache rechts.
+- Suchservice komplett entfernt (Seite, Menü, Startseite, Kontakt, Sitemap, Englisch). Alte Links leiten zu den Angeboten weiter.
+- Menü beginnt mit Verkaufen und Bewerten, Immobilien ist nur noch ein direkter Link. Startseite: „Diskret verkaufen“ statt Suchservice, aktuelle Angebote weiter unten.
+- Startseite: Vorher-Nachher-Slider ersetzt „Aus einem Plan wird ein Zuhause“.
+- Neu: Button „Vertrag widerrufen“ im Footer jeder Seite, Formular unter /widerruf/ mit „Widerruf bestätigen“ und Eingangsbestätigung per E-Mail (§ 356a BGB). Braucht SMTP-Zugangsdaten in Vercel, siehe README. Bis dahin öffnet das Formular eine fertige E-Mail.
+
 ## 1.28.2 · 2026.12.16
 
 Startseite: Ablauf „Vom ersten Termin bis zur Übergabe“ neu als große Zeilen auf SAYAN-Grün mit Termin-Button, statt vier kleiner Spalten auf dunklem Grund. Grüner Marker bricht auf dem Desktop nicht mehr mitten im Satzteil um (Safari).

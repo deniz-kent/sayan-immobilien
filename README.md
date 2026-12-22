@@ -41,6 +41,21 @@ Protokollquellen: [Authentifizierung](https://apidoc.onoffice.de/erste-schritte/
 
 Die Angebotsvorschau ist bis zur ausdrücklichen Produktionsfreigabe für Suchmaschinen auf `noindex` gesetzt.
 
+## Widerrufsfunktion
+
+`/widerruf/` nimmt Name, Vertrag und E-Mail-Adresse entgegen, schickt den Widerruf an SAYAN und eine Eingangsbestätigung mit Datum und Uhrzeit an den Verbraucher. Dafür in Vercel für **Production** setzen und neu deployen:
+
+| Variable | Inhalt |
+| --- | --- |
+| `SMTP_HOST` | Postausgangsserver |
+| `SMTP_PORT` | optional, Standard 465 |
+| `SMTP_USER` | Benutzername des Postfachs |
+| `SMTP_PASS` | Passwort des Postfachs |
+| `SMTP_FROM` | optional, Absenderadresse, Standard ist `SMTP_USER` |
+| `WIDERRUF_EMPFAENGER` | optional, Standard `info@sayan-immo.de` |
+
+Fehlen Host, Benutzer oder Passwort, öffnet das Formular stattdessen eine vorausgefüllte E-Mail. Eine automatische Eingangsbestätigung gibt es dann nicht.
+
 ## Redaktionelle Fotos (21. Oktober 2026)
 
 Sechs der 15 bereitgestellten Fotos werden als redaktionelle Bilder verwendet.

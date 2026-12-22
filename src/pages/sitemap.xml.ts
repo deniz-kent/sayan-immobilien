@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { services } from "../data/services";
 
 const staticPaths = [
-  "/", "/immobilien/", "/immobilienpreise-koeln/", "/leistung/", "/ueber-uns/", "/kontakt/", "/suchservice/",
+  "/", "/immobilien/", "/immobilienpreise-koeln/", "/leistung/", "/ueber-uns/", "/kontakt/",
   "/impressum/", "/datenschutz/", "/widerrufsbelehrung/",
 ];
 

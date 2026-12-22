@@ -5,7 +5,7 @@ import en from "./en.json";
 const dict = en as Record<string, string>;
 
 /** Seiten, die es auf Englisch gibt. Rechtstexte bleiben deutsch. */
-const EN_SECTIONS = new Set(["", "ueber-uns", "kontakt", "immobilien", "suchservice", "immobilienpreise-koeln", "leistung"]);
+const EN_SECTIONS = new Set(["", "ueber-uns", "kontakt", "immobilien", "immobilienpreise-koeln", "leistung"]);
 
 export function hasEnglish(pathname: string): boolean {
   const first = pathname.split("/")[1] ?? "";

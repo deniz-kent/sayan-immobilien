@@ -5,8 +5,10 @@ const pairs = [
   { slug: "dachgeschoss-kueche", title: "Dachgeschoss, offene Küche" },
   { slug: "passage", title: "Gewerbefläche, Lichthof mit Rolltreppen" },
 ];
+interface Props { tone?: "paper" | "dark"; linkHref?: string; linkLabel?: string; }
+const { tone = "paper", linkHref, linkLabel } = Astro.props;
 ---
-<section class="section section--paper ba" aria-labelledby="ba-title">
+<section class:list={["section", "ba", tone === "dark" ? "ba--dark" : "section--paper"]} aria-labelledby="ba-title">
   <div class="container">
     <div class="ba__head" data-reveal>
       <h2 id="ba-title"><em>Vorher und nachher</em></h2>
@@ -27,12 +29,17 @@ const pairs = [
         </figure>
       ))}
     </div>
+    {linkHref && <a class="button ba__link" href={linkHref}>{linkLabel}</a>}
   </div>
 </section>
 
 <style>
   .ba__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
   .ba__head p:last-child { margin-top: 1rem; color: var(--n-text-secondary); }
+  .ba--dark { background: var(--ink); color: #fff; }
+  .ba--dark h2 { color: #fff; }
+  .ba--dark .ba__head p:last-child, .ba--dark .ba__item figcaption { color: rgb(255 255 255 / .8); }
+  .ba__link { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
   .ba__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
   @media (max-width: 1023px) { .ba__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .ba__list { grid-template-columns: 1fr; } }

@@ -203,6 +203,10 @@ h1 em, h2 em, h3 em, .mark { font-style: normal; background-image: linear-gradie
 .footer-column a { font-size: .88rem; color: color-mix(in srgb, #fff 85%, transparent); }
 .footer-legal { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; border-top: 1px solid color-mix(in srgb, #fff 12%, transparent); color: color-mix(in srgb, #fff 55%, transparent); font-size: .8rem; }
 .footer-legal div { display: flex; flex-wrap: wrap; gap: 1rem; }
+/* Widerrufsfunktion: gut sichtbar und getrennt von Impressum und Datenschutz. */
+.footer-revoke { padding-bottom: 1.75rem; }
+.footer-revoke a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.25rem; border: 1px solid color-mix(in srgb, #fff 60%, transparent); border-radius: 10px; color: #fff; font-size: 1rem; font-weight: 600; transition: background var(--motion-hover) ease, color var(--motion-hover) ease; }
+.footer-revoke a:hover { background: #fff; color: var(--ink); }
 
 [data-reveal] { opacity: 1; transform: none; filter: none; }
 .js [data-reveal] { opacity: 1; transform: none; filter: none; }
@@ -350,9 +354,6 @@ h1 em, h2 em, h3 em, .mark { font-style: normal; background-image: linear-gradie
 :root { --topbar: 2.5rem; }
 .top-bar { position: relative; z-index: 2; height: var(--topbar); background: var(--ink); color: rgb(255 255 255 / .88); font-size: .875rem; transition: margin-top 300ms var(--ease-out-expo); }
 .top-bar__inner { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 1.5rem; }
-.top-bar__rating strong { color: #fff; font-weight: 700; }
-.top-bar__rating b { color: #fff; font-weight: 600; }
-.top-bar__stars { color: #e2b13c; letter-spacing: .08em; }
 .top-bar__links { display: flex; gap: 1.75rem; }
 .top-bar a:hover { color: var(--accent); }
 .site-header.is-scrolled .top-bar { margin-top: calc(-1 * var(--topbar)); }

@@ -1,8 +1,124 @@
 ---
 import ReducedLayout from "../../layouts/ReducedLayout.astro";
+import { mailversandBereit, pruefeWiderruf, sendeWiderruf, zuVieleVersuche, type Fehler } from "../../server/widerruf";
+
+// Elektronische Widerrufsfunktion nach § 356a BGB. Abgefragt werden nur die dort genannten Angaben.
+export const prerender = false;
+Astro.response.headers.set("Cache-Control", "no-store");
+
+const bereit = mailversandBereit();
+let werte = { name: "", vertrag: "", email: "" };
+let fehler: Fehler = {};
+let meldung = "";
+let ergebnis: { eingang: string; bestaetigt: boolean } | null = null;
+
+if (Astro.request.method === "POST") {
+  const form = Object.fromEntries(await Astro.request.formData().catch(() => new FormData()));
+  werte = { name: String(form.name ?? ""), vertrag: String(form.vertrag ?? ""), email: String(form.email ?? "") };
+  const pruefung = pruefeWiderruf(form);
+  if (!pruefung.ok) {
+    fehler = pruefung.fehler;
+    Astro.response.status = 422;
+  } else if (!bereit || form.website) {
+    meldung = "Ihr Widerruf konnte nicht übermittelt werden. Bitte senden Sie ihn per E-Mail an info@sayan-immo.de.";
+    Astro.response.status = 503;
+  } else if (zuVieleVersuche(Astro.clientAddress)) {
+    meldung = "Zu viele Versuche in kurzer Zeit. Bitte senden Sie Ihren Widerruf per E-Mail an info@sayan-immo.de.";
+    Astro.response.status = 429;
+  } else {
+    try {
+      werte = pruefung.data;
+      ergebnis = await sendeWiderruf(pruefung.data);
+    } catch (error) {
+      // Nur den technischen Code loggen, keine Personendaten.
+      console.error("Widerruf: Übermittlung fehlgeschlagen", (error as { code?: string })?.code ?? "unbekannt");
+      meldung = "Ihr Widerruf konnte nicht übermittelt werden. Bitte versuchen Sie es noch einmal oder senden Sie ihn per E-Mail an info@sayan-immo.de.";
+      Astro.response.status = 502;
+    }
+  }
+}
+
+const felder = [
+  { id: "name", label: "Ihr Name", type: "text", autocomplete: "name", hint: "", max: 120 },
+  { id: "vertrag", label: "Welchen Vertrag möchten Sie widerrufen?", type: "text", autocomplete: "off", hint: "Zum Beispiel: Maklervertrag vom 1. Dezember 2026", max: 300 },
+  { id: "email", label: "Ihre E-Mail-Adresse", type: "email", autocomplete: "email", hint: bereit ? "An diese Adresse schicken wir die Eingangsbestätigung." : "", max: 200 },
+] as const;
 ---
 
-<ReducedLayout title="Widerruf erklären | SAYAN Immobilien" description="Kontaktwege für die Erklärung eines Vertragswiderrufs." noindex>
-  <main id="main" class="revoke"><div class="wrap"><h1>Widerruf <em>eindeutig erklären</em></h1><p>Bitte nennen Sie in Ihrer Erklärung Ihren Namen, Ihre Anschrift, den betroffenen Vertrag und das Vertragsdatum. Eine Begründung ist nicht erforderlich.</p><div class="revoke-card"><div><small>Per E-Mail</small><a href="mailto:info@sayan-immo.de?subject=Widerruf%20meines%20Vertrags&body=Hiermit%20widerrufe%20ich%20den%20von%20mir%20abgeschlossenen%20Vertrag.%0A%0AName%3A%0AAnschrift%3A%0AVertrag%3A%0AVertragsdatum%3A">info@sayan-immo.de</a></div><div><small>Per Post</small><address>SAYAN Immobilien Köln<br />Sternengasse 3<br />50676 Köln</address></div></div><p class="hint">Maßgeblich sind die Widerrufsbelehrung und Frist, die Sie zu Ihrem konkreten Vertrag erhalten haben.</p><a class="button" href="mailto:info@sayan-immo.de?subject=Widerruf%20meines%20Vertrags">Widerruf per E-Mail erklären</a></div></main>
+<ReducedLayout title="Vertrag widerrufen | SAYAN Immobilien" description="Einen mit SAYAN Immobilien Köln geschlossenen Vertrag online widerrufen." noindex>
+  <main id="main" class="revoke">
+    <div class="wrap">
+      {ergebnis ? (
+        <div role="status">
+          <h1>Ihr Widerruf <em>ist eingegangen</em></h1>
+          <p class="lead">
+            {ergebnis.bestaetigt
+              ? `Wir haben eine Eingangsbestätigung an ${werte.email} geschickt.`
+              : `Die Eingangsbestätigung an ${werte.email} konnte nicht zugestellt werden. Bitte speichern oder drucken Sie diese Seite.`}
+          </p>
+          <dl class="receipt">
+            <div><dt>Eingang</dt><dd>{ergebnis.eingang}</dd></div>
+            <div><dt>Vertrag</dt><dd>{werte.vertrag}</dd></div>
+            <div><dt>Name</dt><dd>{werte.name}</dd></div>
+          </dl>
+        </div>
+      ) : (
+        <>
+          <h1>Vertrag <em>widerrufen</em></h1>
+          <p class="lead">Hier können Sie einen Vertrag widerrufen, den Sie mit SAYAN Immobilien Köln geschlossen haben. Einen Grund müssen Sie nicht angeben.</p>
+          {meldung && <p class="alert" role="alert">{meldung}</p>}
+          <form class="revoke-form" method="post" action="/widerruf/" data-mailto={bereit ? undefined : "info@sayan-immo.de"}>
+            {felder.map((feld) => (
+              <div class="rv-field">
+                <label for={feld.id}>{feld.label}</label>
+                <input id={feld.id} name={feld.id} type={feld.type} autocomplete={feld.autocomplete} maxlength={feld.max} value={werte[feld.id]} required aria-invalid={fehler[feld.id] ? "true" : undefined} aria-describedby={`${feld.id}-hint`} />
+                <p id={`${feld.id}-hint`} class:list={["rv-hint", { "rv-hint--error": fehler[feld.id] }]}>{fehler[feld.id] ?? feld.hint}</p>
+              </div>
+            ))}
+            <div class="trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+            <button class="button" type="submit">{bereit ? "Widerruf bestätigen" : "Widerruf per E-Mail senden"}</button>
+            {!bereit && <p class="rv-hint">Ihr E-Mail-Programm öffnet sich mit dem fertigen Text. Der Widerruf ist erst erklärt, wenn Sie die E-Mail abschicken.</p>}
+          </form>
+          <p class="hint">Sie können auch per E-Mail an <a href="mailto:info@sayan-immo.de?subject=Widerruf%20meines%20Vertrags">info@sayan-immo.de</a> oder per Post an SAYAN Immobilien Köln, Sternengasse 3, 50676 Köln widerrufen. Mehr dazu in der <a href="/widerrufsbelehrung/">Widerrufsbelehrung</a> und unter <a href="/datenschutz/">Datenschutz</a>.</p>
+        </>
+      )}
+    </div>
+  </main>
 </ReducedLayout>
-<style>.revoke{min-height:100svh;padding:9rem 1.5rem 5rem;background:var(--n-surface)}.wrap{width:min(100%,800px);margin:auto}.wrap>p{max-width:62ch;margin:1.2rem 0 2rem;color:var(--n-text-secondary)}.revoke-card{display:grid;grid-template-columns:1fr 1fr;margin:2rem 0;border-radius:var(--radius-card);overflow:hidden;background:#fff}.revoke-card div{display:grid;align-content:start;gap:.8rem;padding:2rem;border:1px solid var(--n-border);margin-left:-1px}.revoke-card small{font-size:.72rem;font-weight:700;color:var(--n-text-secondary)}.revoke-card a{font:500 1.2rem/1.2 var(--font-display);text-decoration:underline}.hint{font-size:.85rem;color:var(--n-text-secondary)}.revoke .button{margin-top:1.5rem}@media(max-width:600px){.revoke-card{grid-template-columns:1fr}}</style>
+
+<script>
+  // Nur solange kein Mailversand eingerichtet ist: Angaben als fertige E-Mail öffnen.
+  const form = document.querySelector<HTMLFormElement>("[data-mailto]");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const body = `Hiermit widerrufe ich den folgenden Vertrag: ${data.get("vertrag")}\n\nName: ${data.get("name")}\nE-Mail: ${data.get("email")}\n`;
+    window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent("Widerruf meines Vertrags")}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  .revoke { min-height: 100svh; padding: 9rem 1.5rem 5rem; background: var(--n-surface); }
+  .wrap { width: min(100%, 680px); margin: auto; }
+  .lead { max-width: 58ch; margin: 1.2rem 0 2rem; color: var(--n-text-secondary); text-align: left; }
+  .revoke-form { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius-card); background: #fff; }
+  .rv-field { display: grid; gap: .45rem; }
+  .rv-field label { font-weight: 600; }
+  .rv-field input { width: 100%; min-height: 3.25rem; padding: .75rem 1rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 10px; background: #fff; color: var(--n-text); font: inherit; }
+  .rv-field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .rv-field input[aria-invalid] { border-color: #b3261e; }
+  .rv-hint { margin: 0; color: var(--n-text-secondary); font-size: .9rem; text-align: left; }
+  .rv-hint:empty { display: none; }
+  .rv-hint--error { color: #b3261e; }
+  .trap { position: absolute; left: -9999px; }
+  .revoke-form .button { justify-self: start; }
+  .alert { margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-left: 4px solid #b3261e; background: #fff; text-align: left; }
+  .hint { margin-top: 1.75rem; color: var(--n-text-secondary); font-size: .95rem; text-align: left; }
+  .hint a { text-decoration: underline; text-underline-offset: .2em; }
+  .receipt { display: grid; margin: 0; padding: .5rem clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius-card); background: #fff; }
+  .receipt div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--n-border); }
+  .receipt div:first-child { border-top: 0; }
+  .receipt dt { color: var(--n-text-secondary); }
+  .receipt dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
+  @media (max-width: 600px) { .revoke-form .button { justify-self: stretch; } .receipt div { grid-template-columns: 1fr; gap: .2rem; } }
+</style>

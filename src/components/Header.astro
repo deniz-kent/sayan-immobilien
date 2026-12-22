@@ -1,6 +1,5 @@
 ---
 import Logo from "./Logo.astro";
-import { googleRating } from "../data/reviews";
 import { services } from "../data/services";
 import { hasEnglish, toEnglishPath, toGermanPath } from "../i18n/translate";
 
@@ -11,7 +10,7 @@ const langLinks = { de: dePath, en: canSwitch ? toEnglishPath(dePath) : "/en/" }
 
 const serviceGroups = ["Eigentümer", "Vermarktung", "Abschluss", "Weitere Leistungen"] as const;
 
-// Navigation nach Absicht der Besucher: suchen, verkaufen, Wert erfahren. Häufige Ziele (Preise, Über uns, Kontakt) sind direkte Links ohne Menü.
+// Navigation für Eigentümer: Verkaufen und Bewerten zuerst. Die Angebote sind nur ein direkter Link.
 type NavGroup = {
   label: string;
   href?: string;
@@ -19,17 +18,6 @@ type NavGroup = {
   promo?: string; promoText?: string; promoHref?: string; promoImage?: string;
 };
 const groups: NavGroup[] = [
-  {
-    label: "Immobilien",
-    columns: [
-      { title: "Angebote", links: ["Immobilien kaufen", "Immobilien mieten", "Alle Angebote"] },
-      { title: "Nichts Passendes dabei?", links: ["Suchprofil anlegen", "Finanzierung"] },
-    ],
-    promo: "Suchprofil anlegen",
-    promoText: "Passende Angebote direkt von uns, auch Objekte, die nicht öffentlich inseriert sind.",
-    promoHref: "/suchservice/",
-    promoImage: "/images/menu/suchen.webp",
-  },
   {
     label: "Verkaufen",
     columns: [
@@ -55,15 +43,11 @@ const groups: NavGroup[] = [
   },
   { label: "Preise Köln", href: "/immobilienpreise-koeln/" },
   { label: "Über uns", href: "/ueber-uns/" },
+  { label: "Immobilien", href: "/immobilien/" },
   { label: "Kontakt", href: "/kontakt/" },
 ];
 // Kurze Erklärung unter jedem Menülink, damit man schneller findet, was man sucht.
 const linkHints: Record<string, string> = {
-  "Immobilien kaufen": "Aktuelle Kaufangebote in Köln",
-  "Immobilien mieten": "Wohnungen und Häuser zur Miete",
-  "Alle Angebote": "Kauf und Miete auf einen Blick",
-  "Suchprofil anlegen": "Passende Objekte direkt von uns",
-  "Finanzierung": "Unabhängig zur passenden Finanzierung",
   "Immobilie verkaufen": "In 7 Phasen bis zum Notartermin",
   "Immobilie vermieten": "Von den Fotos bis zur Übergabe",
   "Diskret vermarkten": "Ohne öffentliches Inserat",
@@ -85,7 +69,6 @@ const linkHints: Record<string, string> = {
 const liveLinks: Record<string, string> = {
   ...Object.fromEntries(services.map((service) => [service.title, `/leistung/${service.slug}/`])),
   "Aktuelle Objekte": "/immobilien/",
-  "Suchprofil anlegen": "/suchservice/",
   "After-Sales-Service": "/leistung/after-sales-service/",
   "Immobilienpreise Köln": "/immobilienpreise-koeln/",
   "Köln-Marienburg": "/immobilienpreise-koeln/?ort=Marienburg#stadtteile",
@@ -103,7 +86,6 @@ const liveLinks: Record<string, string> = {
   "Immobilien kaufen": "/immobilien/?typ=kaufen",
   "Immobilien mieten": "/immobilien/?typ=mieten",
   "Kapitalanlagen": "/immobilien/",
-  "Suchauftrag": "/suchservice/",
   "Diskrete Angebote": "/#diskretion",
   "Finanzierung": "/leistung/finanzierung/",
   "Immobilie verkaufen": "/leistung/immobilienverkauf/",
@@ -130,10 +112,11 @@ const liveLinks: Record<string, string> = {
   <button class="nav-backdrop" type="button" data-close-mega hidden aria-label="Navigation schließen"></button>
   <div class="top-bar">
     <div class="container top-bar__inner">
-      <a class="top-bar__rating" href={googleRating.url} target="_blank" rel="noopener"><strong>Google</strong> <span class="top-bar__stars" aria-hidden="true">★★★★★</span> <b>{googleRating.value.toLocaleString("de-DE")}</b> aus {googleRating.count} Bewertungen</a>
       <div class="top-bar__links">
         <a href="tel:+4922116892660">0221 168 926 60</a>
         <a href="mailto:info@sayan-immo.de">info@sayan-immo.de</a>
+      </div>
+      <div class="top-bar__links">
         <a href="/kontakt/#termin">Termin vereinbaren</a>
         <span class="lang-switch" aria-label="Sprache / Language">
           <a href={langLinks.de} hreflang="de" lang="de" aria-current={lang === "de" ? "true" : undefined}>DE</a>
