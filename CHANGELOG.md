@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.29.1 · 2026.12.22
+
+Weiterleitung der alten Suchservice-Links auf Vercel repariert.
+
 ## 1.29.0 · 2026.12.22
 
 Website auf Eigentümer und Verkäufer ausgerichtet:
