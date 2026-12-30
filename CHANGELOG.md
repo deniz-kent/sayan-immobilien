@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.30.0 · 2026.12.30
+
+- Neues Header-Video mit mehr Köln und Fassaden, auf der Startseite (Quer- und Hochformat) und unter „Über uns“. Bewegung auf 30 Bilder pro Sekunde geglättet, ohne Ton.
+- Partner-Laufleiste läuft durch: Pause-Button und Stopp beim Überfahren entfernt. Bei „Bewegung reduzieren“ im Betriebssystem steht sie weiterhin still.
+
 ## 1.29.1 · 2026.12.22
 
 Weiterleitung der alten Suchservice-Links auf Vercel repariert.

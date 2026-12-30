@@ -5,8 +5,8 @@ const partners = [
 ] as const;
 ---
 <section class="partner-marquee" aria-labelledby="partners-title">
-  <div class="container partner-marquee__head"><div><h2 id="partners-title">Partner & Netzwerk</h2></div><button type="button" data-marquee-toggle aria-pressed="false">Laufleiste pausieren <span aria-hidden="true">Ⅱ</span></button></div>
-  <div class="partner-marquee__viewport"><div class="partner-marquee__track" data-partner-track>
+  <div class="container partner-marquee__head"><div><h2 id="partners-title">Partner & Netzwerk</h2></div></div>
+  <div class="partner-marquee__viewport"><div class="partner-marquee__track">
     {[false, true].map((duplicate) => <div class="partner-marquee__group" aria-hidden={duplicate || undefined}>{partners.map(([file, name, height]) => <div class="partner-marquee__item"><img src={`/partners/${file}-2026.png`} alt={duplicate ? "" : name} style={`height: ${height}rem`} loading="eager" decoding="async" /><span>{name}</span></div>)}</div>)}
   </div></div>
 </section>
@@ -14,29 +14,16 @@ const partners = [
   .partner-marquee { padding-block: 1.75rem; overflow: hidden; border-top: 1px solid var(--n-border); background: var(--n-bg); }
   .partner-marquee__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
   .partner-marquee h2 { font-size: 1.25rem; text-transform: none; }
-  .partner-marquee button { min-height: 2.75rem; padding: .5rem .8rem; border: 1px solid var(--n-border); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-size: .75rem; cursor: pointer; }
   .partner-marquee__viewport { overflow: hidden; }
   .partner-marquee__track { display: flex; width: max-content; animation: partner-scroll 32s linear infinite; }
   .partner-marquee__group { display: flex; flex-shrink: 0; }
   .partner-marquee__item { display: grid; place-items: center; align-content: center; gap: .5rem; min-width: 11.5rem; height: 6.75rem; padding: .5rem 1.75rem; background: transparent; }
   .partner-marquee__item img { width: auto; max-width: 13rem; object-fit: contain; }
   .partner-marquee__item span { color: var(--n-text-secondary); font-size: .65rem; white-space: nowrap; }
-  .partner-marquee__viewport:hover .partner-marquee__track, .partner-marquee__track.is-paused { animation-play-state: paused; }
   @keyframes partner-scroll { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
     .partner-marquee__track { width: 100%; animation: none; }
     .partner-marquee__group { flex-wrap: wrap; justify-content: center; width: 100%; }
-    .partner-marquee__group[aria-hidden="true"], .partner-marquee button { display: none; }
+    .partner-marquee__group[aria-hidden="true"] { display: none; }
   }
 </style>
-<script>
-  document.querySelectorAll<HTMLButtonElement>("[data-marquee-toggle]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const paused = button.getAttribute("aria-pressed") !== "true";
-      button.setAttribute("aria-pressed", String(paused));
-      const en = document.documentElement.lang === "en";
-      button.textContent = paused ? (en ? "Resume ticker ▶" : "Laufleiste fortsetzen ▶") : (en ? "Pause ticker Ⅱ" : "Laufleiste pausieren Ⅱ");
-      button.closest(".partner-marquee")?.querySelector("[data-partner-track]")?.classList.toggle("is-paused", paused);
-    });
-  });
-</script>
