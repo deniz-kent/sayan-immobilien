@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.30.1 · 2026.12.30
+
+Header-Video schärfer: Bewegungsglättung aus 1.30.0 wieder entfernt, Originalbilder mit höherer Datenrate.
+
 ## 1.30.0 · 2026.12.30
 
 - Neues Header-Video mit mehr Köln und Fassaden, auf der Startseite (Quer- und Hochformat) und unter „Über uns“. Bewegung auf 30 Bilder pro Sekunde geglättet, ohne Ton.
