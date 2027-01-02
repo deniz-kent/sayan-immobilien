@@ -1,6 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import PartnerMarquee from "./PartnerMarquee.astro";
+import { srcSetFuer } from "../data/bildgroessen";
 import { version } from "../../package.json";
 
 const displayVersion = version.split(".").slice(0, 2).join(".");
@@ -31,7 +32,7 @@ const liveLinks: Record<string, string> = {
 
 <PartnerMarquee />
 <div class="footer-band" aria-hidden="true">
-  <img src="/images/footer-lichtzimmer-koeln.webp" alt="" loading="lazy" />
+  <img src="/images/footer-lichtzimmer-koeln.webp" srcset={srcSetFuer("/images/footer-lichtzimmer-koeln.webp")} sizes="100vw" alt="" loading="lazy" />
 </div>
 <footer class="site-footer">
   <div class="container footer-grid">

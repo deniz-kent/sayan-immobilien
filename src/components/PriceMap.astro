@@ -22,7 +22,7 @@ const payload = stadtteile.map(({ d: _d, ...rest }) => rest);
 
     <div class="price-map__grid">
       <div class="price-map__canvas" data-reveal>
-        <svg viewBox={mapViewBox} role="img" aria-label="Karte der Kölner Stadtteile mit Immobilienpreisen" data-map>
+        <svg viewBox={mapViewBox} role="group" aria-label="Karte der Kölner Stadtteile mit Immobilienpreisen" data-map>
           {stadtteile.map((s, i) => (
             <path d={s.d} data-i={i} tabindex="0" role="button" aria-label={s.name} class="price-map__area" />
           ))}

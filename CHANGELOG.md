@@ -1,5 +1,16 @@
 # Änderungen
 
+## 1.31.0 · 2027.01.02
+
+Schneller laden, besser gefunden werden:
+
+- Header-Video zusätzlich als HEVC-Fassung in gleicher Auflösung. Browser, die das nicht können, bekommen weiterhin das bisherige Video.
+- Fotos in kleineren Größen. Handys laden nicht mehr die großen Originale.
+- Strukturierte Daten für Google: Firma mit Adresse, Brotkrumen und häufige Fragen. Bewertungssterne bewusst nicht, weil Google eigene Sterne auf der eigenen Seite nicht erlaubt.
+- Sitemap enthält jetzt auch die englischen Seiten und die aktuellen Angebote aus onOffice.
+- Barrierefreiheit: Rezensionen auf dem Handy per Tastatur scrollbar, bessere Kontraste in Preistabelle und Veedel-Vergleich, Karte richtig ausgezeichnet.
+- Genauere Beschreibungen für die Google-Ergebnisse auf Startseite und FAQ.
+
 ## 1.30.1 · 2026.12.30
 
 Header-Video schärfer: Bewegungsglättung aus 1.30.0 wieder entfernt, Originalbilder mit höherer Datenrate.

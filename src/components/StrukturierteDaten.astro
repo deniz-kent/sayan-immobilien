@@ -1,0 +1,44 @@
+---
+// Angaben für Google: Firma, Brotkrumen und häufige Fragen. Nur was auch sichtbar auf der Seite steht.
+import { faqQuestions } from "../data/faq";
+import { services } from "../data/services";
+import { toEnglishPath, toGermanPath, translateText } from "../i18n/translate";
+
+interface Props { faq?: boolean; }
+const { faq = false } = Astro.props;
+const lang = Astro.locals.lang ?? "de";
+const t = (text: string) => (lang === "en" ? translateText(text) : text);
+const origin = Astro.site ?? Astro.url.origin;
+const pfad = toGermanPath(Astro.url.pathname);
+const url = (p: string) => new URL(lang === "en" ? toEnglishPath(p) : p, origin).href;
+const firmaId = new URL("/#firma", origin).href;
+
+const firma = {
+  "@type": "RealEstateAgent",
+  "@id": firmaId,
+  name: "SAYAN Immobilien Köln",
+  url: new URL("/", origin).href,
+  logo: new URL("/apple-touch-icon.png", origin).href,
+  image: new URL("/brand/open-graph-1200x630.png", origin).href,
+  telephone: "+4922116892660",
+  email: "info@sayan-immo.de",
+  founder: { "@type": "Person", name: "Candan Sayan" },
+  address: { "@type": "PostalAddress", streetAddress: "Sternengasse 3", postalCode: "50676", addressLocality: "Köln", addressRegion: "Nordrhein-Westfalen", addressCountry: "DE" },
+  areaServed: { "@type": "City", name: "Köln" },
+  knowsLanguage: ["de", "tr"],
+};
+
+const namen: Record<string, string> = { "ueber-uns": "Über uns", kontakt: "Kontakt", immobilien: "Immobilien", "immobilienpreise-koeln": "Immobilienpreise Köln", leistung: "Leistungen", faq: "Häufige Fragen", formular: "Online-Bewertung" };
+for (const s of services) namen[s.slug] = s.title;
+const teile = pfad.split("/").filter(Boolean);
+const krumen = teile.length > 0 && teile.every((teil) => namen[teil])
+  ? [{ name: "Startseite", item: url("/") }, ...teile.map((teil, i) => ({ name: t(namen[teil]), item: url(`/${teile.slice(0, i + 1).join("/")}/`) }))]
+  : [];
+if (krumen[0] && lang === "en") krumen[0].name = "Home";
+
+const graph: object[] = [firma];
+if (krumen.length) graph.push({ "@type": "BreadcrumbList", itemListElement: krumen.map((k, i) => ({ "@type": "ListItem", position: i + 1, ...k })) });
+if (faq) graph.push({ "@type": "FAQPage", mainEntity: faqQuestions.map(([frage, antwort]) => ({ "@type": "Question", name: t(frage), acceptedAnswer: { "@type": "Answer", text: t(antwort) } })) });
+const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+---
+<script type="application/ld+json" is:inline set:html={json} />

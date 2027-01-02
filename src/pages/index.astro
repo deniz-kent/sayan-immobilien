@@ -13,6 +13,7 @@ import ValuationOptions from "../components/ValuationOptions.astro";
 import Reviews from "../components/Reviews.astro";
 import BeforeAfter from "../components/BeforeAfter.astro";
 import PriceCheck from "../components/PriceCheck.astro";
+import { srcSetFuer } from "../data/bildgroessen";
 
 export const prerender = false;
 const catalog = await getPropertyCatalog();
@@ -33,7 +34,7 @@ const career = [
   { year: "Heute", title: "Über 500 Verkäufe", copy: "Unser Team berät Eigentümer und Interessenten in Köln auf Deutsch und Türkisch." },
 ];
 
-const photo = (src: string, alt: string, position = "50% 50%") => ({ src, srcSet: `${src} 1200w`, alt, position });
+const photo = (src: string, alt: string, position = "50% 50%") => ({ src, srcSet: srcSetFuer(src) ?? `${src} 1200w`, alt, position });
 
 const services = [
   { title: "Verkaufen", copy: "Wir begleiten Sie von der Bewertung bis zur Schlüsselübergabe, mit einem festen Ansprechpartner.", href: "/leistung/immobilienverkauf/", image: photo("/images/haus-modern-klinker.webp", "Modernes Wohnhaus mit Klinkerfassade", "50% 60%") },
@@ -70,7 +71,8 @@ const process = [
 
 <BaseLayout
   title="Immobilienmakler Köln seit 1998 | SAYAN Immobilien"
-  description="SAYAN Immobilien Köln: Immobilienexpertise seit 1998, über 500 vermittelte Verkaufsobjekte. Bewertung, Verkauf und Vermietung, inhabergeführt, auf Deutsch und Türkisch."
+  description="Immobilienmakler in Köln seit 1998: über 500 vermittelte Verkaufsobjekte. Bewertung, Verkauf und Vermietung, inhabergeführt, auf Deutsch und Türkisch."
+  faq
 >
   <Header />
   <main id="main">
@@ -78,7 +80,9 @@ const process = [
       <div class="home-hero__media" aria-hidden="true">
         <img class="home-hero__poster" src="/images/sayan-hero-poster-v3.webp" alt="" fetchpriority="high" decoding="async" data-parallax="0.12" data-parallax-scale="1" />
         <video class="home-hero__video" autoplay muted loop playsinline preload="auto" poster="/images/sayan-hero-poster-v3.webp" data-parallax="0.12" data-parallax-scale="1">
+          <source src="/videos/sayan-hero-mobil-v4-hevc.mp4" type='video/mp4; codecs="hvc1"' media="(max-width: 767px) and (orientation: portrait)" />
           <source src="/videos/sayan-hero-mobil-v4.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)" />
+          <source src="/videos/sayan-hero-1080-v4-hevc.mp4" type='video/mp4; codecs="hvc1"' />
           <source src="/videos/sayan-hero-1080-v4.mp4" type="video/mp4" />
         </video>
       </div>
@@ -166,7 +170,7 @@ const process = [
         {[0, 1].map((copy) => (
           <div class="photo-strip__group" aria-hidden={copy === 1 ? "true" : undefined}>
             {gallery.map((img) => (
-              <figure><img src={img.src} alt={copy === 1 ? "" : img.alt} loading="lazy" decoding="async" style={`object-position:${img.position}`} /></figure>
+              <figure><img src={img.src} srcset={img.srcSet} sizes="(max-width: 767px) 75vw, 420px" alt={copy === 1 ? "" : img.alt} loading="lazy" decoding="async" style={`object-position:${img.position}`} /></figure>
             ))}
           </div>
         ))}

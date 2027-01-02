@@ -21,9 +21,9 @@ const defaults = ["Kalk", "Lindenthal"];
           </select>
           <p class="duel__bezirk" data-duel-bezirk></p>
           <dl class="duel__stats">
-            <div><dt>Wohnung</dt><dd data-duel-w></dd><small data-duel-wt></small></div>
-            <div><dt>Haus</dt><dd data-duel-h></dd><small data-duel-ht></small></div>
-            <div><dt data-duel-budget-label>Für 400.000 €</dt><dd data-duel-qm></dd><small data-duel-qm-note></small></div>
+            <div><dt>Wohnung</dt><dd data-duel-w></dd><dd class="duel__note" data-duel-wt></dd></div>
+            <div><dt>Haus</dt><dd data-duel-h></dd><dd class="duel__note" data-duel-ht></dd></div>
+            <div><dt data-duel-budget-label>Für 400.000 €</dt><dd data-duel-qm></dd><dd class="duel__note" data-duel-qm-note></dd></div>
           </dl>
         </div>
       ))}
@@ -48,9 +48,11 @@ const defaults = ["Kalk", "Lindenthal"];
   .duel__side[data-side="1"] .duel__stats div { background: rgb(255 255 255 / .07); }
   .duel__stats dt { font-size: .82rem; font-weight: 600; opacity: .75; }
   .duel__stats dd { margin: 0; font: 600 1.35rem/1.1 var(--font-display); text-align: right; }
-  .duel__stats small { grid-column: 1 / -1; font-size: .8rem; font-weight: 600; color: var(--ok); }
-  .duel__side[data-side="1"] .duel__stats small { color: var(--accent); }
-  .duel__stats small.is-down, .duel__side[data-side="1"] .duel__stats small.is-down { color: #c2603f; }
+  .duel__stats .duel__note { grid-column: 1 / -1; font: 600 .8rem/1.5 var(--font-body, inherit); text-align: left; color: #56660a; }
+  .duel__stats .duel__note:empty { display: none; }
+  .duel__side[data-side="1"] .duel__stats .duel__note { color: var(--accent); }
+  .duel__stats .duel__note.is-down { color: #a0473b; }
+  .duel__side[data-side="1"] .duel__stats .duel__note.is-down { color: #e08a6d; }
   .duel__vs { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; translate: -50% -50%; border-radius: 50%; background: var(--accent); color: var(--ink); font: 800 .95rem var(--font-display); box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
   .duel__verdict { max-width: 56rem; margin: clamp(1.25rem, 3vw, 2rem) auto 0; font: 500 clamp(1.1rem, 1.6vw, 1.35rem)/1.5 var(--font-display); text-align: center; }
   .duel__verdict strong { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 92% / 100% .3em; }

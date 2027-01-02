@@ -1,4 +1,5 @@
 ---
+import { srcSetFuer } from "../data/bildgroessen";
 // Einzelnes Video als dunkles Band zwischen zwei Abschnitten. Läuft nur, solange es sichtbar ist.
 interface Props {
   src: string;
@@ -15,7 +16,7 @@ const { src, poster, label, title, copy, reverse = false, href, linkLabel } = As
 <section class:list={["video-feature", { "video-feature--reverse": reverse }]}>
   <div class="container video-feature__grid">
     <a class="video-feature__media" href={href} tabindex="-1" aria-hidden="true" data-reveal>
-      <img class="video-feature__poster" src={poster} alt="" loading="lazy" decoding="async" />
+      <img class="video-feature__poster" src={poster} srcset={srcSetFuer(poster)} sizes="(max-width: 900px) 100vw, 55vw" alt="" loading="lazy" decoding="async" />
       <video muted loop playsinline preload="metadata" poster={poster} data-video-feature aria-label={label}>
         <source src={src} type="video/mp4" />
       </video>

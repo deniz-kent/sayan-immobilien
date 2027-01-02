@@ -18,8 +18,8 @@ const { tone = "paper", linkHref, linkLabel } = Astro.props;
       {pairs.map((pair, i) => (
         <figure class="ba__item" data-reveal style={`--stagger:${i}`}>
           <div class="ba__frame" data-ba style="--pos: 50%">
-            <img class="ba__img" src={`/images/vorher-nachher/${pair.slug}-nachher.webp`} alt={`${pair.title}, nachher`} width="1800" height="1200" loading="lazy" decoding="async" />
-            <img class="ba__img ba__img--before" src={`/images/vorher-nachher/${pair.slug}-vorher.webp`} alt={`${pair.title}, vorher`} width="1800" height="1200" loading="lazy" decoding="async" />
+            <img class="ba__img" src={`/images/vorher-nachher/${pair.slug}-nachher.webp`} srcset={`/images/vorher-nachher/${pair.slug}-nachher-960.webp 960w, /images/vorher-nachher/${pair.slug}-nachher.webp 1800w`} sizes="(max-width: 900px) 92vw, 46vw" alt={`${pair.title}, nachher`} width="1800" height="1200" loading="lazy" decoding="async" />
+            <img class="ba__img ba__img--before" src={`/images/vorher-nachher/${pair.slug}-vorher.webp`} srcset={`/images/vorher-nachher/${pair.slug}-vorher-960.webp 960w, /images/vorher-nachher/${pair.slug}-vorher.webp 1800w`} sizes="(max-width: 900px) 92vw, 46vw" alt={`${pair.title}, vorher`} width="1800" height="1200" loading="lazy" decoding="async" />
             <span class="ba__tag ba__tag--before" aria-hidden="true">Vorher</span>
             <span class="ba__tag ba__tag--after" aria-hidden="true">Nachher</span>
             <span class="ba__handle" aria-hidden="true"><span>‹ ›</span></span>

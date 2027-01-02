@@ -1,4 +1,5 @@
 ---
+import { srcSetFuer } from "../../data/bildgroessen";
 import BottimmoLoader from "../../components/BottimmoLoader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
@@ -98,7 +99,7 @@ const documents = ["Grundrisse und Wohnflächenberechnung", "Energieausweis", "G
     <section class="section section--paper">
       <div class="container office">
         <div class="office__photo zoom-media" data-reveal>
-          <img src="/images/buero-candan-sayan-koeln.webp" alt="Büro von SAYAN Immobilien in Köln mit Blick auf den Dom" loading="lazy" width="1400" height="788" />
+          <img src="/images/buero-candan-sayan-koeln.webp" srcset={srcSetFuer("/images/buero-candan-sayan-koeln.webp")} sizes="(max-width: 900px) 100vw, 55vw" alt="Büro von SAYAN Immobilien in Köln mit Blick auf den Dom" loading="lazy" width="1400" height="788" />
         </div>
         <div class="office__info" data-reveal>
           <h2>Unser Büro <em>in Köln</em></h2>

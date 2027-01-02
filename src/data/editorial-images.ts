@@ -1,4 +1,5 @@
 import type { Service } from "./services";
+import { srcSetFuer } from "./bildgroessen";
 
 export type EditorialImage = {
   src: string;
@@ -9,7 +10,7 @@ export type EditorialImage = {
 
 const photo = (name: string, alt: string, position = "50% 40%"): EditorialImage => ({
   src: `/images/${name}-1440.webp`,
-  srcSet: `/images/${name}-640.webp 640w, /images/${name}-1440.webp 1440w`,
+  srcSet: srcSetFuer(`/images/${name}-1440.webp`) ?? `/images/${name}-1440.webp 1440w`,
   alt,
   position,
 });
@@ -27,19 +28,19 @@ export const editorialImages = {
 
 const interior: EditorialImage = {
   src: "/images/altbau-wohnzimmer-fischgraet.webp",
-  srcSet: "/images/altbau-wohnzimmer-fischgraet.webp 1312w",
+  srcSet: srcSetFuer("/images/altbau-wohnzimmer-fischgraet.webp")!,
   alt: "Heller Wohnraum mit Fischgrätparkett und sorgfältig abgestimmter Einrichtung",
   position: "50% 50%",
 };
 const building: EditorialImage = {
   src: "/images/haus-modern-klinker.webp",
-  srcSet: "/images/haus-modern-klinker.webp 1122w",
+  srcSet: srcSetFuer("/images/haus-modern-klinker.webp")!,
   alt: "Modernes Wohngebäude mit Klinkerfassade und großen Fenstern",
   position: "50% 50%",
 };
 const portfolio: EditorialImage = {
   src: "/images/fassade-balkone-klinker.webp",
-  srcSet: "/images/fassade-balkone-klinker.webp 941w",
+  srcSet: srcSetFuer("/images/fassade-balkone-klinker.webp")!,
   alt: "Wohngebäude mit Balkonen und Klinkerfassade",
   position: "50% 50%",
 };

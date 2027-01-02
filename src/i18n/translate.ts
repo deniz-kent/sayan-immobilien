@@ -17,7 +17,7 @@ export const toGermanPath = (enPath: string) => enPath.replace(/^\/en(?=\/|$)/, 
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
 
-function translateText(raw: string): string {
+export function translateText(raw: string): string {
   const key = norm(raw);
   if (!key) return raw;
   const hit = dict[key];
